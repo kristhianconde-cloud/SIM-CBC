@@ -10355,6 +10355,24 @@ const getRowCantidad = (r) => {
         TC: { Doctor: 63, Maestro: 105, Bachiller: 3, total: 171 },
         TP: { Doctor: 66, Maestro: 308, Bachiller: 6, total: 380 }
       }
+    },
+    "2026-II": {
+      semestre: "2026-II",
+      total_docentes: 539,
+      jornada: { TC: 166, TC_pct: 30.80, TP: 373, TP_pct: 69.20, total: 539 },
+      grados: { Doctor: 119, Doctor_pct: 22.08, Maestro: 417, Maestro_pct: 77.37, Bachiller: 3, Bachiller_pct: 0.56, total: 539 },
+      condicion_simple: { Nombrados: 74, Nombrados_pct: 13.73, Contratados: 465, Contratados_pct: 86.27, total: 539 },
+      condicion_detalle: {
+        Principal: { Doctor: 22, Maestro: 0, Bachiller: 0, total: 22 },
+        Asociado: { Doctor: 16, Maestro: 12, Bachiller: 0, total: 28 },
+        Auxiliar: { Doctor: 11, Maestro: 13, Bachiller: 0, total: 24 },
+        Contratado: { Doctor: 70, Maestro: 392, Bachiller: 3, total: 465 }
+      },
+      genero: { Femenino: 221, Femenino_pct: 41.00, Masculino: 318, Masculino_pct: 59.00, total: 539 },
+      grado_jornada: {
+        TC: { Doctor: 64, Maestro: 102, Bachiller: 0, total: 166 },
+        TP: { Doctor: 55, Maestro: 315, Bachiller: 3, total: 373 }
+      }
     }
   };
 
@@ -10417,6 +10435,18 @@ const getRowCantidad = (r) => {
         { facultad: "FACSA", nombre_largo: "Facultad de Ciencias de la Salud", doctor: 13, maestro: 15, bachiller: 0, total: 28, porcentaje: 16.37 },
         { facultad: "FAING", nombre_largo: "Facultad de Ingeniería", doctor: 12, maestro: 27, bachiller: 1, total: 40, porcentaje: 23.39 },
         { facultad: "FAU", nombre_largo: "Facultad de Arquitectura y Urbanismo", doctor: 4, maestro: 8, bachiller: 2, total: 14, porcentaje: 8.19 }
+      ]
+    },
+    "2026-II": {
+      semestre: "2026-II",
+      total_tc: 166,
+      facultades: [
+        { facultad: "FAEDCOH", nombre_largo: "Facultad de Educación, Comunicación y Humanidades", doctor: 11, maestro: 16, bachiller: 0, total: 27, porcentaje: 16.27 },
+        { facultad: "FACEM", nombre_largo: "Facultad de Ciencias Empresariales", doctor: 14, maestro: 24, bachiller: 0, total: 38, porcentaje: 22.89 },
+        { facultad: "FADE", nombre_largo: "Facultad de Derecho y Ciencias Políticas", doctor: 9, maestro: 9, bachiller: 0, total: 18, porcentaje: 10.84 },
+        { facultad: "FACSA", nombre_largo: "Facultad de Ciencias de la Salud", doctor: 13, maestro: 14, bachiller: 0, total: 27, porcentaje: 16.27 },
+        { facultad: "FAING", nombre_largo: "Facultad de Ingeniería", doctor: 11, maestro: 30, bachiller: 0, total: 41, porcentaje: 24.70 },
+        { facultad: "FAU", nombre_largo: "Facultad de Arquitectura y Urbanismo", doctor: 6, maestro: 9, bachiller: 0, total: 15, porcentaje: 9.04 }
       ]
     }
   };
@@ -10481,6 +10511,18 @@ const getRowCantidad = (r) => {
         { facultad: "FAING", nombre_largo: "Facultad de Ingeniería", doctor: 15, maestro: 66, bachiller: 1, total: 82, porcentaje: 21.58 },
         { facultad: "FAU", nombre_largo: "Facultad de Arquitectura y Urbanismo", doctor: 2, maestro: 21, bachiller: 3, total: 26, porcentaje: 6.84 }
       ]
+    },
+    "2026-II": {
+      semestre: "2026-II",
+      total_tp: 373,
+      facultades: [
+        { facultad: "FAEDCOH", nombre_largo: "Facultad de Educación, Comunicación y Humanidades", doctor: 8, maestro: 32, bachiller: 0, total: 40, porcentaje: 10.72 },
+        { facultad: "FACEM", nombre_largo: "Facultad de Ciencias Empresariales", doctor: 6, maestro: 46, bachiller: 1, total: 53, porcentaje: 14.21 },
+        { facultad: "FADE", nombre_largo: "Facultad de Derecho y Ciencias Políticas", doctor: 14, maestro: 31, bachiller: 1, total: 46, porcentaje: 12.33 },
+        { facultad: "FACSA", nombre_largo: "Facultad de Ciencias de la Salud", doctor: 11, maestro: 127, bachiller: 0, total: 138, porcentaje: 37.00 },
+        { facultad: "FAING", nombre_largo: "Facultad de Ingeniería", doctor: 14, maestro: 59, bachiller: 0, total: 73, porcentaje: 19.57 },
+        { facultad: "FAU", nombre_largo: "Facultad de Arquitectura y Urbanismo", doctor: 2, maestro: 20, bachiller: 1, total: 23, porcentaje: 6.17 }
+      ]
     }
   };
 
@@ -10524,6 +10566,14 @@ const getRowCantidad = (r) => {
       "FACSA": { principal: 5, asociado: 3, auxiliar: 5, contratado: 15, nombrados: 13, total: 28 },
       "FAING": { principal: 6, asociado: 5, auxiliar: 4, contratado: 25, nombrados: 15, total: 40 },
       "FAU": { principal: 2, asociado: 3, auxiliar: 2, contratado: 7, nombrados: 7, total: 14 }
+    },
+    "2026-II": {
+      "FAEDCOH": { principal: 3, asociado: 3, auxiliar: 4, contratado: 17, nombrados: 10, total: 27 },
+      "FACEM": { principal: 5, asociado: 3, auxiliar: 2, contratado: 28, nombrados: 10, total: 38 },
+      "FADE": { principal: 1, asociado: 7, auxiliar: 4, contratado: 6, nombrados: 12, total: 18 },
+      "FACSA": { principal: 5, asociado: 3, auxiliar: 5, contratado: 14, nombrados: 13, total: 27 },
+      "FAING": { principal: 6, asociado: 5, auxiliar: 4, contratado: 26, nombrados: 15, total: 41 },
+      "FAU": { principal: 2, asociado: 4, auxiliar: 2, contratado: 7, nombrados: 8, total: 15 }
     }
   };
 
@@ -10567,7 +10617,409 @@ const getRowCantidad = (r) => {
       "FACSA": { principal: 0, asociado: 1, auxiliar: 3, contratado: 121, nombrados: 4, total: 125 },
       "FAING": { principal: 0, asociado: 0, auxiliar: 0, contratado: 82, nombrados: 0, total: 82 },
       "FAU": { principal: 0, asociado: 0, auxiliar: 0, contratado: 26, nombrados: 0, total: 26 }
+    },
+    "2026-II": {
+      "FAEDCOH": { principal: 0, asociado: 0, auxiliar: 0, contratado: 40, nombrados: 0, total: 40 },
+      "FACEM": { principal: 0, asociado: 0, auxiliar: 0, contratado: 53, nombrados: 0, total: 53 },
+      "FADE": { principal: 0, asociado: 2, auxiliar: 0, contratado: 44, nombrados: 2, total: 46 },
+      "FACSA": { principal: 0, asociado: 1, auxiliar: 3, contratado: 134, nombrados: 4, total: 138 },
+      "FAING": { principal: 0, asociado: 0, auxiliar: 0, contratado: 73, nombrados: 0, total: 73 },
+      "FAU": { principal: 0, asociado: 0, auxiliar: 0, contratado: 23, nombrados: 0, total: 23 }
     }
+  };
+
+  const DOCENTES_TC_PROGRAMA = {
+    "2026-II": [
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Ciencias de la Comunicación",
+            "doctor": 3,
+            "maestro": 5,
+            "bachiller": 0,
+            "total": 8
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Psicología",
+            "doctor": 6,
+            "maestro": 7,
+            "bachiller": 0,
+            "total": 13
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación",
+            "doctor": 2,
+            "maestro": 0,
+            "bachiller": 0,
+            "total": 2
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación Primaria",
+            "doctor": 0,
+            "maestro": 0,
+            "bachiller": 0,
+            "total": 0
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación Inicial",
+            "doctor": 0,
+            "maestro": 3,
+            "bachiller": 0,
+            "total": 3
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación Física y Deportes",
+            "doctor": 0,
+            "maestro": 1,
+            "bachiller": 0,
+            "total": 1
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Ingeniería Comercial",
+            "doctor": 4,
+            "maestro": 5,
+            "bachiller": 0,
+            "total": 9
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Ciencias Contables y Financieras",
+            "doctor": 5,
+            "maestro": 7,
+            "bachiller": 0,
+            "total": 12
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Turismo y Hotelería",
+            "doctor": 1,
+            "maestro": 6,
+            "bachiller": 0,
+            "total": 7
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Negocios Internacionales",
+            "doctor": 3,
+            "maestro": 5,
+            "bachiller": 0,
+            "total": 8
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Economía",
+            "doctor": 1,
+            "maestro": 0,
+            "bachiller": 0,
+            "total": 1
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Administración",
+            "doctor": 0,
+            "maestro": 1,
+            "bachiller": 0,
+            "total": 1
+      },
+      {
+            "facultad": "FADE",
+            "programa": "Derecho",
+            "doctor": 9,
+            "maestro": 9,
+            "bachiller": 0,
+            "total": 18
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Medicina Humana",
+            "doctor": 7,
+            "maestro": 5,
+            "bachiller": 0,
+            "total": 12
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Odontología",
+            "doctor": 5,
+            "maestro": 6,
+            "bachiller": 0,
+            "total": 11
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Terapia Física y Rehabilitación",
+            "doctor": 1,
+            "maestro": 3,
+            "bachiller": 0,
+            "total": 4
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Lab. Clínico y Anatomía Patológica",
+            "doctor": 0,
+            "maestro": 0,
+            "bachiller": 0,
+            "total": 0
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería de Sistemas",
+            "doctor": 3,
+            "maestro": 7,
+            "bachiller": 0,
+            "total": 10
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Electrónica",
+            "doctor": 4,
+            "maestro": 3,
+            "bachiller": 0,
+            "total": 7
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Ambiental",
+            "doctor": 0,
+            "maestro": 6,
+            "bachiller": 0,
+            "total": 6
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Industrial",
+            "doctor": 0,
+            "maestro": 4,
+            "bachiller": 0,
+            "total": 4
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Agroindustrial",
+            "doctor": 1,
+            "maestro": 0,
+            "bachiller": 0,
+            "total": 1
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Civil",
+            "doctor": 3,
+            "maestro": 10,
+            "bachiller": 0,
+            "total": 13
+      },
+      {
+            "facultad": "FAU",
+            "programa": "Arquitectura",
+            "doctor": 6,
+            "maestro": 9,
+            "bachiller": 0,
+            "total": 15
+      }
+]
+  };
+
+  const DOCENTES_TP_PROGRAMA = {
+    "2026-II": [
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Ciencias de la Comunicación",
+            "doctor": 1,
+            "maestro": 7,
+            "bachiller": 0,
+            "total": 8
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Psicología",
+            "doctor": 3,
+            "maestro": 15,
+            "bachiller": 0,
+            "total": 18
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación",
+            "doctor": 0,
+            "maestro": 0,
+            "bachiller": 0,
+            "total": 0
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación Primaria",
+            "doctor": 0,
+            "maestro": 2,
+            "bachiller": 0,
+            "total": 2
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación Inicial",
+            "doctor": 4,
+            "maestro": 6,
+            "bachiller": 0,
+            "total": 10
+      },
+      {
+            "facultad": "FAEDCOH",
+            "programa": "Educación Física y Deportes",
+            "doctor": 0,
+            "maestro": 2,
+            "bachiller": 0,
+            "total": 2
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Ingeniería Comercial",
+            "doctor": 0,
+            "maestro": 5,
+            "bachiller": 0,
+            "total": 5
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Ciencias Contables y Financieras",
+            "doctor": 2,
+            "maestro": 16,
+            "bachiller": 0,
+            "total": 18
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Turismo y Hotelería",
+            "doctor": 3,
+            "maestro": 2,
+            "bachiller": 0,
+            "total": 5
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Negocios Internacionales",
+            "doctor": 1,
+            "maestro": 12,
+            "bachiller": 1,
+            "total": 14
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Economía",
+            "doctor": 0,
+            "maestro": 10,
+            "bachiller": 0,
+            "total": 10
+      },
+      {
+            "facultad": "FACEM",
+            "programa": "Administración",
+            "doctor": 0,
+            "maestro": 1,
+            "bachiller": 0,
+            "total": 1
+      },
+      {
+            "facultad": "FADE",
+            "programa": "Derecho",
+            "doctor": 14,
+            "maestro": 31,
+            "bachiller": 1,
+            "total": 46
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Medicina Humana",
+            "doctor": 6,
+            "maestro": 102,
+            "bachiller": 0,
+            "total": 108
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Odontología",
+            "doctor": 3,
+            "maestro": 12,
+            "bachiller": 0,
+            "total": 15
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Terapia Física y Rehabilitación",
+            "doctor": 2,
+            "maestro": 5,
+            "bachiller": 0,
+            "total": 7
+      },
+      {
+            "facultad": "FACSA",
+            "programa": "Lab. Clínico y Anatomía Patológica",
+            "doctor": 0,
+            "maestro": 8,
+            "bachiller": 0,
+            "total": 8
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería de Sistemas",
+            "doctor": 2,
+            "maestro": 10,
+            "bachiller": 0,
+            "total": 12
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Electrónica",
+            "doctor": 0,
+            "maestro": 2,
+            "bachiller": 0,
+            "total": 2
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Ambiental",
+            "doctor": 4,
+            "maestro": 6,
+            "bachiller": 0,
+            "total": 10
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Industrial",
+            "doctor": 3,
+            "maestro": 10,
+            "bachiller": 0,
+            "total": 13
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Agroindustrial",
+            "doctor": 1,
+            "maestro": 2,
+            "bachiller": 0,
+            "total": 3
+      },
+      {
+            "facultad": "FAING",
+            "programa": "Ingeniería Civil",
+            "doctor": 4,
+            "maestro": 29,
+            "bachiller": 0,
+            "total": 33
+      },
+      {
+            "facultad": "FAU",
+            "programa": "Arquitectura",
+            "doctor": 2,
+            "maestro": 20,
+            "bachiller": 1,
+            "total": 23
+      }
+]
   };
 
   const UPT_PROGRAMAS_DEF = [
@@ -11023,12 +11475,12 @@ const getRowCantidad = (r) => {
     if (!subTabContent) return;
 
     if (!window._docentesSelectedSemester) {
-      window._docentesSelectedSemester = "2026-I";
+      window._docentesSelectedSemester = "2026-II";
     }
 
-    const semKeys = ["2024-I", "2024-II", "2025-I", "2025-II", "2026-I"];
-    const activeSem = semKeys.includes(window._docentesSelectedSemester) ? window._docentesSelectedSemester : "2026-I";
-    const semData = DOCENTES_DATOS_GENERALES[activeSem] || DOCENTES_DATOS_GENERALES["2026-I"];
+    const semKeys = ["2024-I", "2024-II", "2025-I", "2025-II", "2026-I", "2026-II"];
+    const activeSem = semKeys.includes(window._docentesSelectedSemester) ? window._docentesSelectedSemester : "2026-II";
+    const semData = DOCENTES_DATOS_GENERALES[activeSem] || DOCENTES_DATOS_GENERALES["2026-II"];
 
     const totalDoc = semData.total_docentes;
     const j = semData.jornada;
@@ -11037,12 +11489,12 @@ const getRowCantidad = (r) => {
     const cd = semData.condicion_detalle;
     const gen = semData.genero;
     const gj = semData.grado_jornada;
-    const tcData = DOCENTES_TC_FACULTAD[activeSem] || DOCENTES_TC_FACULTAD["2026-I"];
-    const tpData = DOCENTES_TP_FACULTAD[activeSem] || DOCENTES_TP_FACULTAD["2026-I"];
-    const tcCondData = DOCENTES_TC_CONDICION[activeSem] || DOCENTES_TC_CONDICION["2026-I"];
-    const tpCondData = DOCENTES_TP_CONDICION[activeSem] || DOCENTES_TP_CONDICION["2026-I"];
-    const tcProgramasData = generarDocentesProgramaData(tcData.facultades);
-    const tpProgramasData = generarDocentesProgramaData(tpData.facultades);
+    const tcData = DOCENTES_TC_FACULTAD[activeSem] || DOCENTES_TC_FACULTAD["2026-II"];
+    const tpData = DOCENTES_TP_FACULTAD[activeSem] || DOCENTES_TP_FACULTAD["2026-II"];
+    const tcCondData = DOCENTES_TC_CONDICION[activeSem] || DOCENTES_TC_CONDICION["2026-II"];
+    const tpCondData = DOCENTES_TP_CONDICION[activeSem] || DOCENTES_TP_CONDICION["2026-II"];
+    const tcProgramasData = DOCENTES_TC_PROGRAMA[activeSem] || generarDocentesProgramaData(tcData.facultades);
+    const tpProgramasData = DOCENTES_TP_PROGRAMA[activeSem] || generarDocentesProgramaData(tpData.facultades);
 
     const renderTPVal = (val, isCell = true) => {
       if (val > 0) {
@@ -11315,7 +11767,7 @@ const getRowCantidad = (r) => {
                 EVOLUCIÓN HISTÓRICA DE DOCENTES POR GRADO ACADÉMICO
               </h4>
               <p style="font-size: 0.82rem; color: var(--text-300); margin: 4px 0 0 0;">
-                Tendencia comparativa de Doctores, Maestros y Títulos Profesionales de la UPT por semestres (2024-I a 2026-I)
+                Tendencia comparativa de Doctores, Maestros y Títulos Profesionales de la UPT por semestres (2024-I a 2026-II)
               </p>
             </div>
 
@@ -11337,87 +11789,72 @@ const getRowCantidad = (r) => {
 
           <!-- SVG Chart Container -->
           <div style="width: 100%; overflow-x: auto; padding-top: 0.5rem;">
-            <svg viewBox="0 0 850 360" style="width: 100%; height: auto; min-width: 650px; max-height: 380px; font-family: inherit;">
-              <!-- Grid Y lines -->
-              <line x1="65" y1="67.5" x2="805" y2="67.5" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-              <text x="50" y="71.5" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">450</text>
+            ${(() => {
+              const xStart = 65;
+              const xEnd = 805;
+              const stepX = semKeys.length > 1 ? (xEnd - xStart) / (semKeys.length - 1) : 0;
+              const calcY = (val) => Number((315 - val * 0.55).toFixed(2));
+              const pts = semKeys.map((s, idx) => {
+                const sd = DOCENTES_DATOS_GENERALES[s]?.grados || { Doctor: 0, Maestro: 0, Bachiller: 0 };
+                return {
+                  sem: s,
+                  x: Number((xStart + idx * stepX).toFixed(2)),
+                  mg: sd.Maestro,
+                  mgY: calcY(sd.Maestro),
+                  dr: sd.Doctor,
+                  drY: calcY(sd.Doctor),
+                  ba: sd.Bachiller,
+                  baY: calcY(sd.Bachiller)
+                };
+              });
+              const pathMg = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.mgY}`).join(' ');
+              const pathDr = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.drY}`).join(' ');
+              const pathBa = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.baY}`).join(' ');
 
-              <line x1="65" y1="129.1" x2="805" y2="129.1" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-              <text x="50" y="133.1" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">338</text>
+              return `
+                <svg viewBox="0 0 850 360" style="width: 100%; height: auto; min-width: 680px; max-height: 380px; font-family: inherit;">
+                  <!-- Grid Y lines -->
+                  <line x1="65" y1="67.5" x2="805" y2="67.5" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                  <text x="50" y="71.5" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">450</text>
 
-              <line x1="65" y1="191.25" x2="805" y2="191.25" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-              <text x="50" y="195.25" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">225</text>
+                  <line x1="65" y1="129.1" x2="805" y2="129.1" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                  <text x="50" y="133.1" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">338</text>
 
-              <line x1="65" y1="252.85" x2="805" y2="252.85" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
-              <text x="50" y="256.85" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">113</text>
+                  <line x1="65" y1="191.25" x2="805" y2="191.25" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                  <text x="50" y="195.25" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">225</text>
 
-              <line x1="65" y1="315" x2="805" y2="315" stroke="rgba(255,255,255,0.12)" />
-              <text x="50" y="319" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">0</text>
+                  <line x1="65" y1="252.85" x2="805" y2="252.85" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                  <text x="50" y="256.85" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">113</text>
 
-              <!-- X-axis Labels -->
-              <text x="65" y="342" fill="var(--text-300)" font-size="13" font-weight="700" text-anchor="middle">2024-I</text>
-              <text x="250" y="342" fill="var(--text-300)" font-size="13" font-weight="700" text-anchor="middle">2024-II</text>
-              <text x="435" y="342" fill="var(--text-300)" font-size="13" font-weight="700" text-anchor="middle">2025-I</text>
-              <text x="620" y="342" fill="var(--text-300)" font-size="13" font-weight="700" text-anchor="middle">2025-II</text>
-              <text x="805" y="342" fill="var(--text-300)" font-size="13" font-weight="700" text-anchor="middle">2026-I</text>
+                  <line x1="65" y1="315" x2="805" y2="315" stroke="rgba(255,255,255,0.12)" />
+                  <text x="50" y="319" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="end">0</text>
 
-              <!-- Lines & Dots for MAESTRO (#06b6d4) -->
-              <path d="M 65 93.35 L 250 74.1 L 435 82.9 L 620 68.05 L 805 87.85" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-              
-              <!-- Maestro Values & Circles -->
-              <text x="65" y="79.35" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">403</text>
-              <circle cx="65" cy="93.35" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5" />
+                  <!-- X-axis Labels -->
+                  ${pts.map(p => `<text x="${p.x}" y="342" fill="${p.sem === activeSem ? '#38bdf8' : 'var(--text-300)'}" font-size="13" font-weight="${p.sem === activeSem ? '800' : '700'}" text-anchor="middle">${p.sem}</text>`).join('')}
 
-              <text x="250" y="60.1" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">438</text>
-              <circle cx="250" cy="74.1" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5" />
+                  <!-- Lines & Dots for MAESTRO (#06b6d4) -->
+                  <path d="${pathMg}" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  ${pts.map(p => `
+                    <text x="${p.x}" y="${(p.mgY - 14).toFixed(2)}" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">${p.mg}</text>
+                    <circle cx="${p.x}" cy="${p.mgY}" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5" />
+                  `).join('')}
 
-              <text x="435" y="68.9" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">422</text>
-              <circle cx="435" cy="82.9" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5" />
+                  <!-- Lines & Dots for DOCTOR (#c084fc) -->
+                  <path d="${pathDr}" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  ${pts.map(p => `
+                    <text x="${p.x}" y="${(p.drY - 14).toFixed(2)}" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">${p.dr}</text>
+                    <circle cx="${p.x}" cy="${p.drY}" r="6.5" fill="#c084fc" stroke="#ffffff" stroke-width="2.5" />
+                  `).join('')}
 
-              <text x="620" y="54.05" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">449</text>
-              <circle cx="620" cy="68.05" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="805" y="73.85" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">413</text>
-              <circle cx="805" cy="87.85" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2.5" />
-
-              <!-- Lines & Dots for DOCTOR (#c084fc) -->
-              <path d="M 65 260.55 L 250 261.1 L 435 250.65 L 620 250.65 L 805 244.05" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- Doctor Values & Circles -->
-              <text x="65" y="246.55" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">99</text>
-              <circle cx="65" cy="260.55" r="6.5" fill="#c084fc" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="250" y="247.1" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">98</text>
-              <circle cx="250" cy="261.1" r="6.5" fill="#c084fc" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="435" y="236.65" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">117</text>
-              <circle cx="435" cy="250.65" r="6.5" fill="#c084fc" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="620" y="236.65" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">117</text>
-              <circle cx="620" cy="250.65" r="6.5" fill="#c084fc" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="805" y="230.05" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">129</text>
-              <circle cx="805" cy="244.05" r="6.5" fill="#c084fc" stroke="#ffffff" stroke-width="2.5" />
-
-              <!-- Lines & Dots for TÍTULO PROFESIONAL (#94a3b8) -->
-              <path d="M 65 306.2 L 250 308.4 L 435 310.6 L 620 310.05 L 805 310.05" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- Título Profesional Values & Circles -->
-              <text x="65" y="292.2" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">16</text>
-              <circle cx="65" cy="306.2" r="6.5" fill="#94a3b8" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="250" y="294.4" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">12</text>
-              <circle cx="250" cy="308.4" r="6.5" fill="#94a3b8" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="435" y="296.6" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">8</text>
-              <circle cx="435" cy="310.6" r="6.5" fill="#94a3b8" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="620" y="296.05" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">9</text>
-              <circle cx="620" cy="310.05" r="6.5" fill="#94a3b8" stroke="#ffffff" stroke-width="2.5" />
-
-              <text x="805" y="296.05" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">9</text>
-              <circle cx="805" cy="310.05" r="6.5" fill="#94a3b8" stroke="#ffffff" stroke-width="2.5" />
-            </svg>
+                  <!-- Lines & Dots for TÍTULO PROFESIONAL (#94a3b8) -->
+                  <path d="${pathBa}" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  ${pts.map(p => `
+                    <text x="${p.x}" y="${(p.baY - 14).toFixed(2)}" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">${p.ba}</text>
+                    <circle cx="${p.x}" cy="${p.baY}" r="6.5" fill="#94a3b8" stroke="#ffffff" stroke-width="2.5" />
+                  `).join('')}
+                </svg>
+              `;
+            })()}
           </div>
         </div>
 

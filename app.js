@@ -1,27 +1,27 @@
 /* ==========================================================================
    SIGECA - APLICACIÓN PRINCIPAL & ENRUTADOR (SPA Controller)
    ========================================================================== */
-import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261203.DECLARACIONES_SYNC";
-import { db } from "./services/db.js?v=20261203.DECLARACIONES_SYNC";
-import { renderWelcomePage } from "./pages/welcome.js?v=20261203.DECLARACIONES_SYNC";
-import { renderSidebar } from "./components/sidebar.js?v=20261203.DECLARACIONES_SYNC";
-import { renderHeader } from "./components/header.js?v=20261203.DECLARACIONES_SYNC";
-import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261203.DECLARACIONES_SYNC";
+import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261207.DOCENTES_2026_II";
+import { db } from "./services/db.js?v=20261207.DOCENTES_2026_II";
+import { renderWelcomePage } from "./pages/welcome.js?v=20261207.DOCENTES_2026_II";
+import { renderSidebar } from "./components/sidebar.js?v=20261207.DOCENTES_2026_II";
+import { renderHeader } from "./components/header.js?v=20261207.DOCENTES_2026_II";
+import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261207.DOCENTES_2026_II";
 
 // Páginas cargadas dinámicamente
-import { renderDashboardPage } from "./pages/dashboard.js?v=20261203.DECLARACIONES_SYNC";
-import { renderMallaPage } from "./pages/malla.js?v=20261203.DECLARACIONES_SYNC";
-import { renderPlanPage } from "./pages/plan.js?v=20261203.DECLARACIONES_SYNC";
-import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261203.DECLARACIONES_SYNC";
+import { renderDashboardPage } from "./pages/dashboard.js?v=20261207.DOCENTES_2026_II";
+import { renderMallaPage } from "./pages/malla.js?v=20261207.DOCENTES_2026_II";
+import { renderPlanPage } from "./pages/plan.js?v=20261207.DOCENTES_2026_II";
+import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261207.DOCENTES_2026_II";
 
-import { renderEncuestasPage } from "./pages/encuestas.js?v=20261203.DECLARACIONES_SYNC";
-import { renderPromptsPage } from "./pages/prompts.js?v=20261203.DECLARACIONES_SYNC";
-import { renderUsuariosPage } from "./pages/usuarios.js?v=20261203.DECLARACIONES_SYNC";
-import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261203.DECLARACIONES_SYNC";
-import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261203.DECLARACIONES_SYNC";
-import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261203.DECLARACIONES_SYNC";
-import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261203.DECLARACIONES_SYNC";
-import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261203.DECLARACIONES_SYNC";
+import { renderEncuestasPage } from "./pages/encuestas.js?v=20261207.DOCENTES_2026_II";
+import { renderPromptsPage } from "./pages/prompts.js?v=20261207.DOCENTES_2026_II";
+import { renderUsuariosPage } from "./pages/usuarios.js?v=20261207.DOCENTES_2026_II";
+import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261207.DOCENTES_2026_II";
+import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261207.DOCENTES_2026_II";
+import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261207.DOCENTES_2026_II";
+import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261207.DOCENTES_2026_II";
+import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261207.DOCENTES_2026_II";
 
 class AppController {
   constructor() {

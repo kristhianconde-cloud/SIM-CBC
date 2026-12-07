@@ -33503,6 +33503,822 @@
             "Bachiller": 0
           }
         ]
+      },
+      {
+        "semestre": "2026-II",
+        "headers": [
+          "tipo",
+          "datos"
+        ],
+        "rows": [
+          {
+            "tipo": "resumen_jornada",
+            "Dedicacion": "Tiempo Completo",
+            "Cantidad": 166
+          },
+          {
+            "tipo": "resumen_jornada",
+            "Dedicacion": "Tiempo Parcial",
+            "Cantidad": 373
+          },
+          {
+            "tipo": "resumen_grado",
+            "Grado": "Doctor",
+            "Cantidad": 119
+          },
+          {
+            "tipo": "resumen_grado",
+            "Grado": "Maestro",
+            "Cantidad": 417
+          },
+          {
+            "tipo": "resumen_grado",
+            "Grado": "Bachiller",
+            "Cantidad": 3
+          },
+          {
+            "tipo": "resumen_genero",
+            "Genero": "Masculino",
+            "Cantidad": 318
+          },
+          {
+            "tipo": "resumen_genero",
+            "Genero": "Femenino",
+            "Cantidad": 221
+          },
+          {
+            "tipo": "resumen_condicion",
+            "Condicion": "Nombrado",
+            "Cantidad": 74
+          },
+          {
+            "tipo": "resumen_condicion",
+            "Condicion": "Contratado",
+            "Cantidad": 465
+          },
+          {
+            "tipo": "resumen_grado_jornada",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 64,
+            "Maestro": 102,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "resumen_grado_jornada",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 55,
+            "Maestro": 315,
+            "Bachiller": 3
+          },
+          {
+            "tipo": "resumen_condicion_grado",
+            "Condicion": "Principal",
+            "Doctor": 22,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "resumen_condicion_grado",
+            "Condicion": "Asociado",
+            "Doctor": 16,
+            "Maestro": 12,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "resumen_condicion_grado",
+            "Condicion": "Auxiliar",
+            "Doctor": 11,
+            "Maestro": 13,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "resumen_condicion_grado",
+            "Condicion": "Contratado",
+            "Doctor": 70,
+            "Maestro": 392,
+            "Bachiller": 3
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FAEDCOH",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 11,
+            "Maestro": 16,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FACEM",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 14,
+            "Maestro": 24,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FADE",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 9,
+            "Maestro": 9,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FACSA",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 13,
+            "Maestro": 14,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FAING",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 11,
+            "Maestro": 30,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FAU",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 6,
+            "Maestro": 9,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FAEDCOH",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 8,
+            "Maestro": 32,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FACEM",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 6,
+            "Maestro": 46,
+            "Bachiller": 1
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FADE",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 14,
+            "Maestro": 31,
+            "Bachiller": 1
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FACSA",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 11,
+            "Maestro": 127,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FAING",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 14,
+            "Maestro": 59,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado",
+            "Facultad": "FAU",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 2,
+            "Maestro": 20,
+            "Bachiller": 1
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FAEDCOH",
+            "Dedicacion": "Tiempo Completo",
+            "Femenino": 15,
+            "Masculino": 12
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FACEM",
+            "Dedicacion": "Tiempo Completo",
+            "Femenino": 18,
+            "Masculino": 20
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FADE",
+            "Dedicacion": "Tiempo Completo",
+            "Femenino": 3,
+            "Masculino": 15
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FACSA",
+            "Dedicacion": "Tiempo Completo",
+            "Femenino": 12,
+            "Masculino": 15
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FAING",
+            "Dedicacion": "Tiempo Completo",
+            "Femenino": 14,
+            "Masculino": 27
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FAU",
+            "Dedicacion": "Tiempo Completo",
+            "Femenino": 11,
+            "Masculino": 4
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FAEDCOH",
+            "Dedicacion": "Tiempo Parcial",
+            "Femenino": 21,
+            "Masculino": 19
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FACEM",
+            "Dedicacion": "Tiempo Parcial",
+            "Femenino": 20,
+            "Masculino": 33
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FADE",
+            "Dedicacion": "Tiempo Parcial",
+            "Femenino": 17,
+            "Masculino": 29
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FACSA",
+            "Dedicacion": "Tiempo Parcial",
+            "Femenino": 53,
+            "Masculino": 85
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FAING",
+            "Dedicacion": "Tiempo Parcial",
+            "Femenino": 26,
+            "Masculino": 47
+          },
+          {
+            "tipo": "detalle_genero",
+            "Facultad": "FAU",
+            "Dedicacion": "Tiempo Parcial",
+            "Femenino": 11,
+            "Masculino": 12
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FAEDCOH",
+            "Dedicacion": "Tiempo Completo",
+            "Principal_Fem": 2,
+            "Principal_Masc": 1,
+            "Asociado_Fem": 2,
+            "Asociado_Masc": 1,
+            "Auxiliar_Fem": 3,
+            "Auxiliar_Masc": 1,
+            "Contratado_Fem": 8,
+            "Contratado_Masc": 9
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FACEM",
+            "Dedicacion": "Tiempo Completo",
+            "Principal_Fem": 1,
+            "Principal_Masc": 4,
+            "Asociado_Fem": 2,
+            "Asociado_Masc": 1,
+            "Auxiliar_Fem": 0,
+            "Auxiliar_Masc": 2,
+            "Contratado_Fem": 15,
+            "Contratado_Masc": 13
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FADE",
+            "Dedicacion": "Tiempo Completo",
+            "Principal_Fem": 0,
+            "Principal_Masc": 1,
+            "Asociado_Fem": 0,
+            "Asociado_Masc": 7,
+            "Auxiliar_Fem": 1,
+            "Auxiliar_Masc": 3,
+            "Contratado_Fem": 2,
+            "Contratado_Masc": 4
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FACSA",
+            "Dedicacion": "Tiempo Completo",
+            "Principal_Fem": 1,
+            "Principal_Masc": 4,
+            "Asociado_Fem": 1,
+            "Asociado_Masc": 2,
+            "Auxiliar_Fem": 1,
+            "Auxiliar_Masc": 4,
+            "Contratado_Fem": 9,
+            "Contratado_Masc": 5
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FAING",
+            "Dedicacion": "Tiempo Completo",
+            "Principal_Fem": 2,
+            "Principal_Masc": 4,
+            "Asociado_Fem": 2,
+            "Asociado_Masc": 3,
+            "Auxiliar_Fem": 1,
+            "Auxiliar_Masc": 3,
+            "Contratado_Fem": 9,
+            "Contratado_Masc": 17
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FAU",
+            "Dedicacion": "Tiempo Completo",
+            "Principal_Fem": 2,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 3,
+            "Asociado_Masc": 1,
+            "Auxiliar_Fem": 2,
+            "Auxiliar_Masc": 0,
+            "Contratado_Fem": 4,
+            "Contratado_Masc": 3
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FAEDCOH",
+            "Dedicacion": "Tiempo Parcial",
+            "Principal_Fem": 0,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 0,
+            "Asociado_Masc": 0,
+            "Auxiliar_Fem": 0,
+            "Auxiliar_Masc": 0,
+            "Contratado_Fem": 21,
+            "Contratado_Masc": 19
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FACEM",
+            "Dedicacion": "Tiempo Parcial",
+            "Principal_Fem": 0,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 0,
+            "Asociado_Masc": 0,
+            "Auxiliar_Fem": 0,
+            "Auxiliar_Masc": 0,
+            "Contratado_Fem": 20,
+            "Contratado_Masc": 33
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FADE",
+            "Dedicacion": "Tiempo Parcial",
+            "Principal_Fem": 0,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 1,
+            "Asociado_Masc": 1,
+            "Auxiliar_Fem": 0,
+            "Auxiliar_Masc": 0,
+            "Contratado_Fem": 16,
+            "Contratado_Masc": 28
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FACSA",
+            "Dedicacion": "Tiempo Parcial",
+            "Principal_Fem": 0,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 1,
+            "Asociado_Masc": 0,
+            "Auxiliar_Fem": 1,
+            "Auxiliar_Masc": 2,
+            "Contratado_Fem": 51,
+            "Contratado_Masc": 83
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FAING",
+            "Dedicacion": "Tiempo Parcial",
+            "Principal_Fem": 0,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 0,
+            "Asociado_Masc": 0,
+            "Auxiliar_Fem": 0,
+            "Auxiliar_Masc": 0,
+            "Contratado_Fem": 26,
+            "Contratado_Masc": 47
+          },
+          {
+            "tipo": "detalle_condicion",
+            "Facultad": "FAU",
+            "Dedicacion": "Tiempo Parcial",
+            "Principal_Fem": 0,
+            "Principal_Masc": 0,
+            "Asociado_Fem": 0,
+            "Asociado_Masc": 0,
+            "Auxiliar_Fem": 0,
+            "Auxiliar_Masc": 0,
+            "Contratado_Fem": 11,
+            "Contratado_Masc": 12
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Comercial",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 4,
+            "Maestro": 5,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ciencias Contables y Financieras",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 5,
+            "Maestro": 7,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Turismo y hotelería",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 1,
+            "Maestro": 6,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Negocios Internacionales",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 3,
+            "Maestro": 5,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Economía",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 1,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Administración",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 1,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería de Sistemas",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 3,
+            "Maestro": 7,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Electrónica",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 4,
+            "Maestro": 3,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Ambiental",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 6,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Industrial",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 4,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Agroindustrial",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 1,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Civil",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 3,
+            "Maestro": 10,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Derecho",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 9,
+            "Maestro": 9,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Arquitectura",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 6,
+            "Maestro": 9,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Medicina Humana",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 7,
+            "Maestro": 5,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Odontología",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 5,
+            "Maestro": 6,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Terápia Física y Rehabilitación",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 1,
+            "Maestro": 3,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Lab. Clínico y Anatomía Patológica",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ciencias de la Comunicación",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 3,
+            "Maestro": 5,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Psicología",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 6,
+            "Maestro": 7,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 2,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación primaria",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación Inicial",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 3,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación Física y Deportes",
+            "Dedicacion": "Tiempo Completo",
+            "Doctor": 0,
+            "Maestro": 1,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Comercial",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 5,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ciencias Contables y Financieras",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 2,
+            "Maestro": 16,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Turismo y hotelería",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 3,
+            "Maestro": 2,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Negocios Internacionales",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 1,
+            "Maestro": 12,
+            "Bachiller": 1
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Economía",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 10,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Administración",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 1,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería de Sistemas",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 2,
+            "Maestro": 10,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Electrónica",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 2,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Ambiental",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 4,
+            "Maestro": 6,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Industrial",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 3,
+            "Maestro": 10,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Agroindustrial",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 1,
+            "Maestro": 2,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ingeniería Civil",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 4,
+            "Maestro": 29,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Derecho",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 14,
+            "Maestro": 31,
+            "Bachiller": 1
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Arquitectura",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 2,
+            "Maestro": 20,
+            "Bachiller": 1
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Medicina Humana",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 6,
+            "Maestro": 102,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Odontología",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 3,
+            "Maestro": 12,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Terápia Física y Rehabilitación",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 2,
+            "Maestro": 5,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Lab. Clínico y Anatomía Patológica",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 8,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Ciencias de la Comunicación",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 1,
+            "Maestro": 7,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Psicología",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 3,
+            "Maestro": 15,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 0,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación primaria",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 2,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación Inicial",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 4,
+            "Maestro": 6,
+            "Bachiller": 0
+          },
+          {
+            "tipo": "detalle_grado_programa",
+            "Programa": "Educación Física y Deportes",
+            "Dedicacion": "Tiempo Parcial",
+            "Doctor": 0,
+            "Maestro": 2,
+            "Bachiller": 0
+          }
+        ]
       }
     ],
     "desercion_estudiantil": [
