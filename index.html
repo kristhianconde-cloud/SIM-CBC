@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>SIM-CBC | Sistema de Información y Monitoreo de las Condiciones Básicas de Calidad - UPT</title>
   
   <!-- Global error catcher for debugging load issues -->
@@ -130,10 +133,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Lucide Icons for premium modern look -->
-  <script src="./lucide.min.js?v=20261210.FIX_GRAD_SEARCH"></script>
+  <script src="./lucide.min.js?v=20261210.FIX_GRAD_SEARCH_V2"></script>
   
   <!-- SheetJS for Excel processing in frontend -->
-  <script src="./xlsx.full.min.js?v=20261210.FIX_GRAD_SEARCH"></script>
+  <script src="./xlsx.full.min.js?v=20261210.FIX_GRAD_SEARCH_V2"></script>
   
   <!-- Firebase SDKs (Compat v10) for SPA Authentication -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -152,7 +155,7 @@
   </script>
   
   <!-- Estilos Globales -->
-  <link rel="stylesheet" href="./index.css?v=20261210.FIX_GRAD_SEARCH">
+  <link rel="stylesheet" href="./index.css?v=20261210.FIX_GRAD_SEARCH_V2">
 </head>
 <body>
   
@@ -168,7 +171,18 @@
   <!-- Reusable OneDrive Modal Hook -->
   <div id="onedrive-modal-root"></div>
 
-  <!-- Aplicación Principal (ES Module) -->
-  <script type="module" src="./app.js?v=20261210.FIX_GRAD_SEARCH"></script>
+  <!-- Aplicación Principal (ES Module con verificación anti-caché en vivo) -->
+  <script type="module">
+    let appVer = "20261210.FIX_GRAD_SEARCH_V2";
+    try {
+      const res = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.v) appVer = data.v;
+      }
+    } catch (_) {}
+    window.__SIGECA_VERSION__ = appVer;
+    await import("./app.js?v=" + encodeURIComponent(appVer));
+  </script>
 </body>
 </html>

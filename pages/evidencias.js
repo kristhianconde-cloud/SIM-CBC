@@ -6103,7 +6103,7 @@ function drawGraduadosDashboard(container) {
               </div>
 
               <!-- Buscador de Carreras -->
-              <input type="text" id="inputSearchCarrera" placeholder="🔍 Buscar programa profesional..." value="${_gradFilters.carreraSearch}" style="background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.45rem 0.85rem; font-size: 0.85rem; width: 260px;" />
+              <input type="text" id="inputSearchCarrera" autocomplete="off" spellcheck="false" placeholder="🔍 Buscar programa profesional..." value="${_gradFilters.carreraSearch}" style="background: #0f172a; color: #f8fafc; border: 1px solid rgba(56,189,248,0.35); outline: none; border-radius: 8px; padding: 0.45rem 0.85rem; font-size: 0.85rem; width: 260px; transition: border-color 0.15s, box-shadow 0.15s;" onfocus="this.style.borderColor='#38bdf8'; this.style.boxShadow='0 0 0 2px rgba(56,189,248,0.22)'" onblur="this.style.borderColor='rgba(56,189,248,0.35)'; this.style.boxShadow='none'" />
             </div>
 
             <!-- Tabla de Todas las Carreras -->
@@ -6845,8 +6845,16 @@ function drawLaboratoriosDashboard(container) {
 
     if (searchInp) {
       searchInp.oninput = (e) => {
+        const cursorPos = e.target.selectionStart;
         _labFilters.search = e.target.value;
         render();
+        const nextInp = container.querySelector('#lab-search-input');
+        if (nextInp) {
+          nextInp.focus();
+          if (typeof cursorPos === 'number') {
+            try { nextInp.setSelectionRange(cursorPos, cursorPos); } catch (_) {}
+          }
+        }
       };
     }
     if (tipoSel) {
@@ -21953,6 +21961,11 @@ const getRowCantidad = (r) => {
 
   // Handle Real-time DB Sync
   const handleDbSyncUpdate = async () => {
+    const activeEl = document.activeElement;
+    const activeId = activeEl && activeEl.id ? activeEl.id : null;
+    const selStart = activeEl && typeof activeEl.selectionStart === "number" ? activeEl.selectionStart : null;
+    const selEnd = activeEl && typeof activeEl.selectionEnd === "number" ? activeEl.selectionEnd : null;
+
     const [newEvidencias, newIndicadores, newMedios, newEstadisticas] = await Promise.all([
       db.getEvidencias(),
       db.getIndicadores(),
@@ -21968,6 +21981,16 @@ const getRowCantidad = (r) => {
     // drawSemesterLinks();
     drawMatrixTable();
     drawEstadisticas();
+
+    if (activeId) {
+      const restored = document.getElementById(activeId);
+      if (restored && typeof restored.focus === "function") {
+        restored.focus();
+        if (selStart !== null && typeof restored.setSelectionRange === "function") {
+          try { restored.setSelectionRange(selStart, selEnd ?? selStart); } catch (_) {}
+        }
+      }
+    }
   };
 
   window.addEventListener("sigeca_db_updated", handleDbSyncUpdate);
