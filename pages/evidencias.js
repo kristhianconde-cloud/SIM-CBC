@@ -14902,7 +14902,7 @@ const getRowCantidad = (r) => {
                   "cvi": "P0017174",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=17174",
                   "tieneInfo": true,
-                  "emision": "15/12/2023"
+                  "emision": "26/11/2026"
             },
             {
                   "id": 3,
@@ -14916,7 +14916,7 @@ const getRowCantidad = (r) => {
                   "cvi": "P0058424",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=58424",
                   "tieneInfo": true,
-                  "emision": "15/08/2025"
+                  "emision": "18/11/2026"
             },
             {
                   "id": 4,
@@ -14930,7 +14930,7 @@ const getRowCantidad = (r) => {
                   "cvi": "P0118756",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=118756",
                   "tieneInfo": true,
-                  "emision": "07/07/2026"
+                  "emision": "09/11/2026"
             },
             {
                   "id": 5,
@@ -14952,13 +14952,13 @@ const getRowCantidad = (r) => {
                   "grado": "Maestro",
                   "facultad": "FACSA",
                   "carrera": "Medicina",
-                  "nivel": "Nivel II",
+                  "nivel": "Nivel I",
                   "condicion": "Auxiliar",
                   "jornada": "TC",
                   "cvi": "P0198137",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=198137",
                   "tieneInfo": true,
-                  "emision": "10/06/2024"
+                  "emision": "19/08/2026"
             },
             {
                   "id": 7,
@@ -14972,7 +14972,7 @@ const getRowCantidad = (r) => {
                   "cvi": "P0168815",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=168815",
                   "tieneInfo": true,
-                  "emision": "17/02/2026"
+                  "emision": "16/07/2026"
             },
             {
                   "id": 8,
@@ -14986,7 +14986,7 @@ const getRowCantidad = (r) => {
                   "cvi": "P0121588",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=121588",
                   "tieneInfo": true,
-                  "emision": "22/08/2023"
+                  "emision": "05/07/2026"
             },
             {
                   "id": 9,
@@ -15098,7 +15098,7 @@ const getRowCantidad = (r) => {
                   "cvi": "P0092750",
                   "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=0092750",
                   "tieneInfo": true,
-                  "emision": "30/12/2024"
+                  "emision": "25/02/2026"
             },
             {
                   "id": 17,
@@ -19616,7 +19616,7 @@ const getRowCantidad = (r) => {
             "cvi": "P0017174",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=17174",
             "tieneInfo": true,
-            "emision": "15/12/2023"
+            "emision": "26/11/2026"
       },
       {
             "id": 3,
@@ -19630,7 +19630,7 @@ const getRowCantidad = (r) => {
             "cvi": "P0058424",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=58424",
             "tieneInfo": true,
-            "emision": "15/08/2025"
+            "emision": "18/11/2026"
       },
       {
             "id": 4,
@@ -19644,7 +19644,7 @@ const getRowCantidad = (r) => {
             "cvi": "P0118756",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=118756",
             "tieneInfo": true,
-            "emision": "07/07/2026"
+            "emision": "09/11/2026"
       },
       {
             "id": 5,
@@ -19666,13 +19666,13 @@ const getRowCantidad = (r) => {
             "grado": "Maestro",
             "facultad": "FACSA",
             "carrera": "Medicina",
-            "nivel": "Nivel II",
+            "nivel": "Nivel I",
             "condicion": "Auxiliar",
             "jornada": "TC",
             "cvi": "P0198137",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=198137",
             "tieneInfo": true,
-            "emision": "10/06/2024"
+            "emision": "19/08/2026"
       },
       {
             "id": 7,
@@ -19686,7 +19686,7 @@ const getRowCantidad = (r) => {
             "cvi": "P0168815",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=168815",
             "tieneInfo": true,
-            "emision": "17/02/2026"
+            "emision": "16/07/2026"
       },
       {
             "id": 8,
@@ -19700,7 +19700,7 @@ const getRowCantidad = (r) => {
             "cvi": "P0121588",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=121588",
             "tieneInfo": true,
-            "emision": "22/08/2023"
+            "emision": "05/07/2026"
       },
       {
             "id": 9,
@@ -19812,7 +19812,7 @@ const getRowCantidad = (r) => {
             "cvi": "P0092750",
             "orcid": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=0092750",
             "tieneInfo": true,
-            "emision": "30/12/2024"
+            "emision": "25/02/2026"
       },
       {
             "id": 17,
@@ -20783,7 +20783,7 @@ const getRowCantidad = (r) => {
     });
 
     // 1. Estadísticas y Distribución Dinámicas para el Semestre Seleccionado
-    const nivelesCounts = { "Nivel II": 0, "Nivel IV": 0, "Nivel V": 0, "Nivel VI": 0, "Nivel VII": 0 };
+    const nivelesCounts = { "Nivel I": 0, "Nivel II": 0, "Nivel III": 0, "Nivel IV": 0, "Nivel V": 0, "Nivel VI": 0, "Nivel VII": 0 };
     c9DocentesSemestre.forEach(d => {
       if (d.nivel) {
         nivelesCounts[d.nivel] = (nivelesCounts[d.nivel] || 0) + 1;
@@ -20847,12 +20847,16 @@ const getRowCantidad = (r) => {
             
             <div style="display: flex; flex-direction: column; gap: 0.55rem;">
               ${[
-                { label: "Nivel II (Top UPT)", key: "Nivel II", color: "#38bdf8" },
-                { label: "Nivel IV", key: "Nivel IV", color: "#10b981" },
-                { label: "Nivel V", key: "Nivel V", color: "#fbbf24" },
-                { label: "Nivel VI", key: "Nivel VI", color: "#a855f7" },
-                { label: "Nivel VII", key: "Nivel VII", color: "#94a3b8" }
-              ].map(n => {
+                { key: "Nivel I", color: "#facc15" },
+                { key: "Nivel II", color: "#38bdf8" },
+                { key: "Nivel III", color: "#2dd4bf" },
+                { key: "Nivel IV", color: "#10b981" },
+                { key: "Nivel V", color: "#fbbf24" },
+                { key: "Nivel VI", color: "#a855f7" },
+                { key: "Nivel VII", color: "#94a3b8" }
+              ].filter(n => (nivelesCounts[n.key] || 0) > 0 || ["Nivel II", "Nivel IV", "Nivel V", "Nivel VI", "Nivel VII"].includes(n.key))
+               .map(n => {
+                n.label = n.key === maxNivelEnSemestre ? `${n.key} (Top UPT)` : n.key;
                 const cnt = nivelesCounts[n.key] || 0;
                 const pct = conInfoCount > 0 ? ((cnt / conInfoCount) * 100).toFixed(1) : "0.0";
                 return `
@@ -21002,7 +21006,7 @@ const getRowCantidad = (r) => {
             </div>
             <div style="background: linear-gradient(135deg, rgba(250,204,21,0.15), rgba(234,179,8,0.05)); border: 1px solid rgba(250,204,21,0.3); color: #facc15; padding: 0.4rem 0.9rem; border-radius: 8px; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
               <i data-lucide="award" style="width: 16px; height: 16px;"></i>
-              <span>${lideresCountInSem} Investigadores ${topNivelLider} (Líderes UPT)</span>
+              <span>${lideresCountInSem} ${lideresCountInSem === 1 ? 'Investigador' : 'Investigadores'} ${topNivelLider} (${lideresCountInSem === 1 ? 'Líder UPT' : 'Líderes UPT'})</span>
             </div>
           </div>
         </div>
@@ -21038,7 +21042,7 @@ const getRowCantidad = (r) => {
                   <td style="padding: 10px 12px; font-weight: 700; color: #38bdf8;">${r.facultad}</td>
                   <td style="padding: 10px 12px; color: var(--text-200);">${r.carrera}</td>
                   <td style="padding: 10px 12px; text-align: center;">
-                    <span style="background: ${r.nivel === 'Nivel II' ? 'rgba(56, 189, 248, 0.2)' : (r.nivel === 'Nivel IV' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(251, 191, 36, 0.2)')}; color: ${r.nivel === 'Nivel II' ? '#38bdf8' : (r.nivel === 'Nivel IV' ? '#10b981' : '#fbbf24')}; border: 1px solid ${r.nivel === 'Nivel II' ? '#38bdf8' : (r.nivel === 'Nivel IV' ? '#10b981' : '#fbbf24')}; padding: 3px 10px; border-radius: 6px; font-weight: 800; font-size: 0.8rem;">
+                    <span style="background: ${r.nivel === 'Nivel I' ? 'rgba(250, 204, 21, 0.22)' : r.nivel === 'Nivel II' ? 'rgba(56, 189, 248, 0.2)' : r.nivel === 'Nivel III' ? 'rgba(45, 212, 191, 0.2)' : r.nivel === 'Nivel IV' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(251, 191, 36, 0.2)'}; color: ${r.nivel === 'Nivel I' ? '#facc15' : r.nivel === 'Nivel II' ? '#38bdf8' : r.nivel === 'Nivel III' ? '#2dd4bf' : r.nivel === 'Nivel IV' ? '#10b981' : '#fbbf24'}; border: 1px solid ${r.nivel === 'Nivel I' ? '#facc15' : r.nivel === 'Nivel II' ? '#38bdf8' : r.nivel === 'Nivel III' ? '#2dd4bf' : r.nivel === 'Nivel IV' ? '#10b981' : '#fbbf24'}; padding: 3px 10px; border-radius: 6px; font-weight: 800; font-size: 0.8rem;">
                       ${r.nivel}
                     </span>
                   </td>
