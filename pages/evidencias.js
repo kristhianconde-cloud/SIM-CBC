@@ -5369,6 +5369,60 @@ function drawGraduadosDashboard(container) {
       ? allCarrerasList
       : allCarrerasList.filter(c => d.carreras[c].facultad === _gradFilters.filterFacultadForCarreras);
 
+    const normGradSearch = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const renderMatrizCarrerasRows = (query) => {
+      const q = normGradSearch(query).trim();
+      const matched = allCarrerasList.filter(c => {
+        if (!q) return true;
+        const item = d.carreras[c];
+        return normGradSearch(c).includes(q) ||
+               normGradSearch(item.facultad).includes(q) ||
+               normGradSearch(item.codigo || '').includes(q);
+      });
+      if (matched.length === 0) {
+        return `
+          <tr>
+            <td colspan="11" style="padding: 24px 12px; text-align: center; color: #94a3b8; font-style: italic;">
+              No se encontraron programas profesionales que coincidan con la búsqueda.
+            </td>
+          </tr>
+        `;
+      }
+      return matched.map(carName => {
+        const c = d.carreras[carName];
+        const col = getFacultadColor(c.facultad);
+        const cod = c.codigo || '';
+        return `
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.background='transparent'">
+            <td style="padding: 10px 12px; font-weight: 700; color: #f8fafc;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                ${cod ? `<span style="background: rgba(255,255,255,0.07); color: #94a3b8; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-weight: 700;">${cod}</span>` : ''}
+                <span>${carName}</span>
+              </div>
+            </td>
+            <td style="padding: 10px 12px;">
+              <span style="background: ${col}22; color: ${col}; border: 1px solid ${col}44; padding: 2px 7px; border-radius: 4px; font-size: 0.76rem; font-weight: 800;">
+                ${c.facultad}
+              </span>
+            </td>
+            <td style="padding: 10px 12px; text-align: right; color: #cbd5e1; font-weight: 600;">${c.total.toLocaleString()}</td>
+            <td style="padding: 10px 12px; text-align: right; color: #93c5fd;">${c.bach.toLocaleString()}</td>
+            <td style="padding: 10px 12px; text-align: right; color: #6ee7b7;">${c.tit.toLocaleString()}</td>
+            <td style="padding: 10px 12px; text-align: right; font-weight: 800; color: #38bdf8;">${c.tasa_tit}%</td>
+            <td style="padding: 10px 12px; text-align: right; color: #06b6d4; font-weight: 600;">${c.tc ? c.tc + 'a' : '-'}</td>
+            <td style="padding: 10px 12px; text-align: right; color: #10b981; font-weight: 600;">${c.eb ? c.eb + 'a' : '-'}</td>
+            <td style="padding: 10px 12px; text-align: right; color: #d8b4fe; font-weight: 600;">${c.bt ? c.bt + 'a' : '-'}</td>
+            <td style="padding: 10px 12px; text-align: right; color: #f59e0b; font-weight: 800;">${c.et ? c.et + 'a' : '-'}</td>
+            <td style="padding: 8px 12px; text-align: center; background: rgba(16,185,129,0.03);">
+              <a href="matrices_carreras/Matriz_Trazabilidad_${cod}.xlsx" download="Matriz_Trazabilidad_${cod}_${carName.replace(/[^a-zA-Z0-9]/g, '_')}_2016_2026.xlsx" title="Descargar Matriz Excel exclusiva de ${carName} (${c.total} registros, protegida y sin fórmulas visibles)" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; text-decoration: none; padding: 5px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; border: 1px solid rgba(52, 211, 153, 0.45); box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); transition: all 0.15s ease; white-space: nowrap;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(16, 185, 129, 0.45)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 2px 8px rgba(16, 185, 129, 0.25)';">
+                📥 Descargar Excel
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
     container.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%;">
         
@@ -6070,42 +6124,8 @@ function drawGraduadosDashboard(container) {
                     <th style="padding: 10px 12px; text-align: center; color: #34d399; background: rgba(16,185,129,0.06);">Matriz por Carrera</th>
                   </tr>
                 </thead>
-                <tbody>
-                  ${allCarrerasList
-                    .filter(c => !_gradFilters.carreraSearch || c.toLowerCase().includes(_gradFilters.carreraSearch.toLowerCase()) || d.carreras[c].facultad.toLowerCase().includes(_gradFilters.carreraSearch.toLowerCase()))
-                    .map(carName => {
-                      const c = d.carreras[carName];
-                      const col = getFacultadColor(c.facultad);
-                      const cod = c.codigo || '';
-                      return `
-                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.background='transparent'">
-                          <td style="padding: 10px 12px; font-weight: 700; color: #f8fafc;">
-                            <div style="display: flex; align-items: center; gap: 8px;">
-                              ${cod ? `<span style="background: rgba(255,255,255,0.07); color: #94a3b8; font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-weight: 700;">${cod}</span>` : ''}
-                              <span>${carName}</span>
-                            </div>
-                          </td>
-                          <td style="padding: 10px 12px;">
-                            <span style="background: ${col}22; color: ${col}; border: 1px solid ${col}44; padding: 2px 7px; border-radius: 4px; font-size: 0.76rem; font-weight: 800;">
-                              ${c.facultad}
-                            </span>
-                          </td>
-                          <td style="padding: 10px 12px; text-align: right; color: #cbd5e1; font-weight: 600;">${c.total.toLocaleString()}</td>
-                          <td style="padding: 10px 12px; text-align: right; color: #93c5fd;">${c.bach.toLocaleString()}</td>
-                          <td style="padding: 10px 12px; text-align: right; color: #6ee7b7;">${c.tit.toLocaleString()}</td>
-                          <td style="padding: 10px 12px; text-align: right; font-weight: 800; color: #38bdf8;">${c.tasa_tit}%</td>
-                          <td style="padding: 10px 12px; text-align: right; color: #06b6d4; font-weight: 600;">${c.tc ? c.tc + 'a' : '-'}</td>
-                          <td style="padding: 10px 12px; text-align: right; color: #10b981; font-weight: 600;">${c.eb ? c.eb + 'a' : '-'}</td>
-                          <td style="padding: 10px 12px; text-align: right; color: #d8b4fe; font-weight: 600;">${c.bt ? c.bt + 'a' : '-'}</td>
-                          <td style="padding: 10px 12px; text-align: right; color: #f59e0b; font-weight: 800;">${c.et ? c.et + 'a' : '-'}</td>
-                          <td style="padding: 8px 12px; text-align: center; background: rgba(16,185,129,0.03);">
-                            <a href="matrices_carreras/Matriz_Trazabilidad_${cod}.xlsx" download="Matriz_Trazabilidad_${cod}_${carName.replace(/[^a-zA-Z0-9]/g, '_')}_2016_2026.xlsx" title="Descargar Matriz Excel exclusiva de ${carName} (${c.total} registros, protegida y sin fórmulas visibles)" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; text-decoration: none; padding: 5px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 800; border: 1px solid rgba(52, 211, 153, 0.45); box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25); transition: all 0.15s ease; white-space: nowrap;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(16, 185, 129, 0.45)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 2px 8px rgba(16, 185, 129, 0.25)';">
-                              📥 Descargar Excel
-                            </a>
-                          </td>
-                        </tr>
-                      `;
-                    }).join('')}
+                <tbody id="tbodyMatrizCarreras">
+                  ${renderMatrizCarrerasRows(_gradFilters.carreraSearch)}
                 </tbody>
               </table>
             </div>
@@ -6266,12 +6286,15 @@ function drawGraduadosDashboard(container) {
       };
     }
 
-    // Buscador de Carrera en Matriz
+    // Buscador de Carrera en Matriz (actualización parcial del tbody sin perder foco ni cursor)
     const inputSearch = container.querySelector('#inputSearchCarrera');
     if (inputSearch) {
       inputSearch.oninput = (e) => {
         _gradFilters.carreraSearch = e.target.value;
-        render();
+        const tbodyMatriz = container.querySelector('#tbodyMatrizCarreras');
+        if (tbodyMatriz) {
+          tbodyMatriz.innerHTML = renderMatrizCarrerasRows(_gradFilters.carreraSearch);
+        }
       };
     }
 
