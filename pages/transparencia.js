@@ -1,7 +1,7 @@
 /* ==========================================================================
    SIGECA - PÁGINA DE TRANSPARENCIA (art. 11 Ley Universitaria 30220)
    ========================================================================== */
-import { db } from "../services/db.js?v=20261218.TRANSPARENCIA_CBC8";
+import { db } from "../services/db.js?v=20261218.TRANSPARENCIA_INF073";
 
 export async function renderTransparenciaPage(container, userRole = "admin") {
   // Mostrar un indicador de carga mientras cargamos los datos

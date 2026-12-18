@@ -1,7 +1,7 @@
 /* ==========================================================================
    SIGECA - PÁGINA DE TRANSPARENCIA CBC VIII (Condiciones Básicas de Calidad)
    ========================================================================== */
-import { db } from "../services/db.js?v=20261218.TRANSPARENCIA_CBC8";
+import { db } from "../services/db.js?v=20261218.TRANSPARENCIA_INF073";
 
 export async function renderTransparenciaCbcPage(container, userRole = "admin") {
   // Mostrar un indicador de carga mientras cargamos los datos
