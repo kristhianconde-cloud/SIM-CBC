@@ -1,7 +1,7 @@
 /* ==========================================================================
    SIGECA - PÁGINA DE TRANSPARENCIA (art. 11 Ley Universitaria 30220)
    ========================================================================== */
-import { db } from "../services/db.js?v=20260720.1";
+import { db } from "../services/db.js?v=20261218.TRANSPARENCIA_ART11";
 
 export async function renderTransparenciaPage(container, userRole = "admin") {
   // Mostrar un indicador de carga mientras cargamos los datos
@@ -252,10 +252,9 @@ export async function renderTransparenciaPage(container, userRole = "admin") {
         if (!informeLink && hRow.link) informeLink = String(hRow.link).trim();
 
         const informesDict = transparenciaData.informes || {};
-        if (!informeLink && informesDict[hSem]) informeLink = String(informesDict[hSem]).trim();
         if (!informeLink && informesDict[hDate]) informeLink = String(informesDict[hDate]).trim();
         if (!informeLink && hRow[0] && informesDict[String(hRow[0])]) informeLink = String(informesDict[String(hRow[0])]).trim();
-        if (!informeLink && hRow[1] && informesDict[String(hRow[1])]) informeLink = String(informesDict[String(hRow[1])]).trim();
+        if (!informeLink && hRow[2] && informesDict[String(hRow[2])]) informeLink = String(informesDict[String(hRow[2])]).trim();
 
         historySeries.push({
           semestre: hSem,
@@ -463,9 +462,9 @@ export async function renderTransparenciaPage(container, userRole = "admin") {
             
             // Título corto o abreviado del inciso
             const rawTitle = inc.name;
-            const titleMatch = rawTitle.match(/^(11\.\d+|Penúltimo parrafo)\.?\s*(.*)/i);
+            const titleMatch = rawTitle.match(/^(11\.\d+|Pen[úu]ltimo p[áa]rrafo)\.?\s*(.*)/i);
             const numLabel = titleMatch ? titleMatch[1] : `Inciso ${index + 1}`;
-            const descLabel = titleMatch ? titleMatch[2] : rawTitle;
+            const descLabel = (titleMatch && titleMatch[2]) ? titleMatch[2] : (titleMatch ? "Escalas de remuneraciones, bonificaciones y estímulos de autoridades y docentes." : rawTitle);
 
             return `
               <div style="border: 1px solid var(--border-color); border-radius: 8px; background-color: rgba(255,255,255,0.01); overflow: hidden;">
@@ -592,12 +591,11 @@ export async function renderTransparenciaPage(container, userRole = "admin") {
         }
         transparenciaData.historial[rIdx][15] = cleanUrl;
 
-        // Guardar también en diccionario persistente por semestre y fecha
+        // Guardar también en diccionario persistente por fecha y etiqueta de corte específica
         if (!transparenciaData.informes) transparenciaData.informes = {};
         const hRow = transparenciaData.historial[rIdx];
         if (hRow) {
           if (hRow[0]) transparenciaData.informes[String(hRow[0])] = cleanUrl;
-          if (hRow[1]) transparenciaData.informes[String(hRow[1])] = cleanUrl;
           if (hRow[2]) transparenciaData.informes[String(hRow[2])] = cleanUrl;
         }
 

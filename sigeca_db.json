@@ -36116,11 +36116,11 @@
         "SEMESTRE EVALUADO:",
         20262.0,
         "FECHA DE REPORTE:",
-        "2026-11-09 00:00:00",
+        "2026-12-18 00:00:00",
         null,
         null,
         null,
-        "PUNTAJE TOTAL OBTENIDO AL 09/11/2026: 99,86 PTS (94,65%)",
+        "PUNTAJE TOTAL OBTENIDO AL 18/12/2026: 103,71 PTS (98,42%)",
         null,
         null,
         null
@@ -36245,7 +36245,7 @@
         null,
         1.724,
         null,
-        20261.0,
+        20262.0,
         "Vigente",
         1.724,
         null,
@@ -36304,8 +36304,8 @@
         20262.0,
         "Actualizado",
         1.724,
-        14.98553846,
-        96.58119658
+        15.38338462,
+        99.14529915
       ],
       [
         null,
@@ -36315,9 +36315,9 @@
         null,
         1.724,
         null,
-        20261.0,
-        "Actualizar",
-        1.657692308,
+        20262.0,
+        "Actualizado",
+        1.724,
         null,
         null
       ],
@@ -36329,9 +36329,9 @@
         null,
         1.724,
         null,
-        20261.0,
-        "Actualizar",
-        1.657692308,
+        20262.0,
+        "Actualizado",
+        1.724,
         null,
         null
       ],
@@ -36343,9 +36343,9 @@
         null,
         1.724,
         null,
-        20261.0,
-        "Actualizar",
-        1.657692308,
+        20262.0,
+        "Actualizado",
+        1.724,
         null,
         null
       ],
@@ -36357,9 +36357,9 @@
         null,
         1.724,
         null,
-        20261.0,
-        "Actualizar",
-        1.657692308,
+        20262.0,
+        "Actualizado",
+        1.724,
         null,
         null
       ],
@@ -36371,9 +36371,9 @@
         null,
         1.724,
         null,
-        20252.0,
-        "Actualizar",
-        1.591384615,
+        20262.0,
+        "Actualizado",
+        1.724,
         null,
         null
       ],
@@ -36400,7 +36400,7 @@
         1.724,
         null,
         20262.0,
-        "Actualizar",
+        "Actualizado",
         1.724,
         null,
         null
@@ -36428,7 +36428,7 @@
         1.724,
         10.344,
         20262.0,
-        "Actualizar",
+        "Actualizado",
         1.724,
         10.344,
         100
@@ -36442,7 +36442,7 @@
         1.724,
         null,
         20262.0,
-        "Actualizar",
+        "Actualizado",
         1.724,
         null,
         null
@@ -36456,7 +36456,7 @@
         1.724,
         null,
         20262.0,
-        "Actualizar",
+        "Actualizado",
         1.724,
         null,
         null
@@ -36470,7 +36470,7 @@
         1.724,
         null,
         20262.0,
-        "Actualizar",
+        "Actualizado",
         1.724,
         null,
         null
@@ -36679,11 +36679,11 @@
         null,
         1.724,
         8.62,
-        20241.0,
+        20251.0,
         "Actualizar",
-        1.392461538,
-        4.31,
-        50
+        1.525076923,
+        8.023230769,
+        93.07692308
       ],
       [
         null,
@@ -36693,9 +36693,9 @@
         null,
         1.724,
         null,
-        20241.0,
+        20251.0,
         "Actualizar",
-        1.392461538,
+        1.525076923,
         null,
         null
       ],
@@ -36708,8 +36708,8 @@
         1.724,
         null,
         0.0,
-        "Actualizar",
-        0,
+        "Vigente",
+        1.724,
         null,
         null
       ],
@@ -36736,8 +36736,8 @@
         1.724,
         3.448,
         0.0,
-        "Actualizar",
-        0,
+        "Vigente",
+        1.724,
         null,
         null
       ],
@@ -36750,7 +36750,7 @@
         1.724,
         3.448,
         20262.0,
-        "Vigente",
+        "Actualizado",
         1.724,
         3.448,
         100
@@ -36794,8 +36794,8 @@
         20262.0,
         "Actualizado",
         1.724,
-        5.039384615,
-        97.43589744
+        4.973076923,
+        96.15384615
       ],
       [
         null,
@@ -36806,8 +36806,8 @@
         1.724,
         null,
         20261.0,
-        "Vigente",
-        1.724,
+        "Actualizar",
+        1.657692308,
         null,
         null
       ],
@@ -36836,8 +36836,8 @@
         20261.0,
         "Actualizar",
         1.657692308,
-        6.763384615,
-        98.07692308
+        6.630769231,
+        96.15384615
       ],
       [
         null,
@@ -36862,8 +36862,8 @@
         1.724,
         null,
         20261.0,
-        "Vigente",
-        1.724,
+        "Actualizar",
+        1.657692308,
         null,
         null
       ],
@@ -36876,8 +36876,8 @@
         1.724,
         6.896,
         20261.0,
-        "Vigente",
-        1.724,
+        "Actualizar",
+        1.657692308,
         null,
         null
       ],
@@ -36892,8 +36892,8 @@
         20262.0,
         "Actualizado",
         1.724,
-        6.896,
-        100
+        6.829692308,
+        99.03846154
       ],
       [
         null,
@@ -36932,8 +36932,8 @@
         1.724,
         10.344,
         20261.0,
-        "Vigente",
-        1.724,
+        "Actualizar",
+        1.657692308,
         null,
         null
       ],
@@ -37032,8 +37032,22 @@
         null,
         null,
         null,
-        99.85938462,
-        94.64840715
+        103.7052308,
+        98.41880342
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       [
         null,
@@ -37536,6 +37550,25 @@
         0.9999999999999999,
         0.9464840714840715,
         "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
+        null
+      ],
+      [
+        "2026-12-18 00:00:00",
+        20262.0,
+        "18/12/2026 (Sem. 20262)",
+        1.0,
+        0.9914529914529915,
+        0.9999999999999999,
+        0.9903846153846154,
+        0.9307692307692309,
+        1.0,
+        1.0,
+        0.9615384615384616,
+        0.9615384615384616,
+        0.9903846153846153,
+        0.9999999999999999,
+        0.9841880341880342,
+        null,
         null
       ]
     ],
@@ -38942,14 +38975,10 @@
       ]
     ],
     "informes": {
-      "20261": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
-      "20262": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
       "2026-08-31 00:00:00": "https://drive.google.com/file/d/163XRPpBwyXxukzeQY1hc_-4lHQFfOfwW/view?usp=sharing",
       "31/08/2026 (Sem. 20262)": "https://drive.google.com/file/d/163XRPpBwyXxukzeQY1hc_-4lHQFfOfwW/view?usp=sharing",
       "2026-07-22 00:00:00": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
       "22/07/2026 (Sem. 20261)": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
-      "20261.0": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
-      "20262.0": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
       "2026-10-01 00:00:00": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
       "01/10/2026 (Sem. 20262)": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing"
     }

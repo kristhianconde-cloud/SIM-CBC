@@ -1,27 +1,27 @@
 /* ==========================================================================
    SIGECA - APLICACIÓN PRINCIPAL & ENRUTADOR (SPA Controller)
    ========================================================================== */
-import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { db } from "./services/db.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderWelcomePage } from "./pages/welcome.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderSidebar } from "./components/sidebar.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderHeader } from "./components/header.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261210.FIX_GRAD_SEARCH_V2";
+import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261218.TRANSPARENCIA_ART11";
+import { db } from "./services/db.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderWelcomePage } from "./pages/welcome.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderSidebar } from "./components/sidebar.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderHeader } from "./components/header.js?v=20261218.TRANSPARENCIA_ART11";
+import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261218.TRANSPARENCIA_ART11";
 
 // Páginas cargadas dinámicamente
-import { renderDashboardPage } from "./pages/dashboard.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderMallaPage } from "./pages/malla.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderPlanPage } from "./pages/plan.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261210.FIX_GRAD_SEARCH_V2";
+import { renderDashboardPage } from "./pages/dashboard.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderMallaPage } from "./pages/malla.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderPlanPage } from "./pages/plan.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261218.TRANSPARENCIA_ART11";
 
-import { renderEncuestasPage } from "./pages/encuestas.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderPromptsPage } from "./pages/prompts.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderUsuariosPage } from "./pages/usuarios.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261210.FIX_GRAD_SEARCH_V2";
-import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261210.FIX_GRAD_SEARCH_V2";
+import { renderEncuestasPage } from "./pages/encuestas.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderPromptsPage } from "./pages/prompts.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderUsuariosPage } from "./pages/usuarios.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261218.TRANSPARENCIA_ART11";
+import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261218.TRANSPARENCIA_ART11";
 
 class AppController {
   constructor() {
