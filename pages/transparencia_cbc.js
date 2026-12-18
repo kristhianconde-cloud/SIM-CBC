@@ -1,7 +1,7 @@
 /* ==========================================================================
    SIGECA - PÁGINA DE TRANSPARENCIA CBC VIII (Condiciones Básicas de Calidad)
    ========================================================================== */
-import { db } from "../services/db.js?v=20260720.1";
+import { db } from "../services/db.js?v=20261218.TRANSPARENCIA_CBC8";
 
 export async function renderTransparenciaCbcPage(container, userRole = "admin") {
   // Mostrar un indicador de carga mientras cargamos los datos
@@ -220,10 +220,9 @@ export async function renderTransparenciaCbcPage(container, userRole = "admin") 
         if (!informeLink && hRow.link) informeLink = String(hRow.link).trim();
 
         const informesDict = cbcDataObj.informes || {};
-        if (!informeLink && informesDict[hSem]) informeLink = String(informesDict[hSem]).trim();
         if (!informeLink && informesDict[hDate]) informeLink = String(informesDict[hDate]).trim();
         if (!informeLink && hRow[0] && informesDict[String(hRow[0])]) informeLink = String(informesDict[String(hRow[0])]).trim();
-        if (!informeLink && hRow[1] && informesDict[String(hRow[1])]) informeLink = String(informesDict[String(hRow[1])]).trim();
+        if (!informeLink && hRow[2] && informesDict[String(hRow[2])]) informeLink = String(informesDict[String(hRow[2])]).trim();
 
         historySeries.push({
           semestre: hSem,
@@ -588,12 +587,11 @@ export async function renderTransparenciaCbcPage(container, userRole = "admin") 
         }
         cbcDataObj.historial[rIdx][16] = cleanUrl;
 
-        // Guardar también en diccionario persistente por semestre y fecha
+        // Guardar también en diccionario persistente por fecha y etiqueta de corte específica
         if (!cbcDataObj.informes) cbcDataObj.informes = {};
         const hRow = cbcDataObj.historial[rIdx];
         if (hRow) {
           if (hRow[0]) cbcDataObj.informes[String(hRow[0])] = cleanUrl;
-          if (hRow[1]) cbcDataObj.informes[String(hRow[1])] = cleanUrl;
           if (hRow[2]) cbcDataObj.informes[String(hRow[2])] = cleanUrl;
         }
 

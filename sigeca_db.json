@@ -38991,8 +38991,8 @@
         20262.0,
         null,
         "FECHA DE REPORTE:",
-        "2026-11-09 00:00:00",
-        "PUNTAJE TOTAL OBTENIDO AL 09/11/2026: 96,97 PTS (96,97%)",
+        "2026-12-18 00:00:00",
+        "PUNTAJE TOTAL OBTENIDO AL 18/12/2026: 97,12 PTS (97,12%)",
         null,
         null
       ],
@@ -39056,8 +39056,8 @@
         "Reglamento y Calendario de Admisión",
         "Reglamento de Admisión",
         4.167,
-        20261.0,
-        "Vigente",
+        20262.0,
+        "Actualizado",
         4.167,
         8.334,
         100
@@ -39144,20 +39144,20 @@
         "Ambientes o espacios destinados a brindar los servicios sociales, deportivos o culturales",
         "Espacios Sociales",
         2.778,
-        20242.0,
+        20251.0,
         "Actualizar",
-        2.350615385,
-        7.051846154,
-        84.61538462
+        2.457461538,
+        7.372384615,
+        88.46153846
       ],
       [
         null,
         null,
         "Espacios Deportivos",
         2.778,
-        20242.0,
+        20251.0,
         "Actualizar",
-        2.350615385,
+        2.457461538,
         null,
         null
       ],
@@ -39166,9 +39166,9 @@
         null,
         "Espacios Culturales",
         2.778,
-        20242.0,
+        20251.0,
         "Actualizar",
-        2.350615385,
+        2.457461538,
         null,
         null
       ],
@@ -39202,17 +39202,17 @@
         20261.0,
         "Actualizar",
         4.006730769,
-        8.173730769,
-        98.07692308
+        7.692923077,
+        92.30769231
       ],
       [
         null,
         null,
         "Docentes Investigadores",
         4.167,
-        20262.0,
-        "Actualizado",
-        4.167,
+        20251.0,
+        "Actualizar",
+        3.686192308,
         null,
         null
       ],
@@ -39224,8 +39224,8 @@
         20231.0,
         "Vigente",
         0.3472083333,
-        8.025854167,
-        96.31410256
+        8.333,
+        100
       ],
       [
         null,
@@ -39288,8 +39288,8 @@
         "Ingeniería de Sistemas",
         0.3472083333333333,
         20242.0,
-        "Actualizar",
-        0.2937916667,
+        "Vigente",
+        0.3472083333,
         null,
         null
       ],
@@ -39298,7 +39298,7 @@
         null,
         "Ingeniería Civil",
         0.3472083333333333,
-        20252.0,
+        20251.0,
         "Vigente",
         0.3472083333,
         null,
@@ -39321,8 +39321,8 @@
         "Ingeniería Ambiental",
         0.3472083333333333,
         20202.0,
-        "Actualizar",
-        0.1869583333,
+        "Vigente",
+        0.3472083333,
         null,
         null
       ],
@@ -39354,8 +39354,8 @@
         "Medicina Humana",
         0.3472083333333333,
         20231.0,
-        "Actualizar",
-        0.2537291667,
+        "Vigente",
+        0.3472083333,
         null,
         null
       ],
@@ -39397,7 +39397,7 @@
         null,
         "Arquitectura",
         0.3472083333333333,
-        20232.0,
+        20242.0,
         "Vigente",
         0.3472083333,
         null,
@@ -39488,8 +39488,8 @@
         null,
         null,
         null,
-        96.96943109,
-        96.96848291
+        97.11630769,
+        97.11538462
       ],
       [
         "Leyenda",
@@ -39904,6 +39904,24 @@
         0.9631410256410257,
         0.9696848290598291,
         "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing"
+      ],
+      [
+        "2026-12-18 00:00:00",
+        20262.0,
+        "18/12/2026 (Sem. 20262)",
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8461538461538463,
+        1.0,
+        1.0,
+        0.8846153846153847,
+        1.0,
+        1.0,
+        0.923076923076923,
+        1.0,
+        0.971153846153846
       ]
     ],
     "historial_semestre": [
@@ -40008,17 +40026,30 @@
         20262.0,
         20261.0,
         20231.0
+      ],
+      [
+        "2026-12-18 00:00:00",
+        20262.0,
+        "18/12/2026 (Sem. 20262)",
+        20252.0,
+        20262.0,
+        20261.0,
+        20262.0,
+        20242.0,
+        20262.0,
+        20212.0,
+        20251.0,
+        20262.0,
+        20262.0,
+        20261.0,
+        20231.0
       ]
     ],
     "informes": {
-      "20261": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
-      "20262": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
       "2026-07-22 00:00:00": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
       "22/07/2026 (Sem. 20261)": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
       "2026-08-31 00:00:00": "https://drive.google.com/file/d/163XRPpBwyXxukzeQY1hc_-4lHQFfOfwW/view?usp=sharing",
       "31/08/2026 (Sem. 20262)": "https://drive.google.com/file/d/163XRPpBwyXxukzeQY1hc_-4lHQFfOfwW/view?usp=sharing",
-      "20261.0": "https://drive.google.com/file/d/1aed2hrY-aA1n07Q6WCpbe3WbbssDDbL5/view?usp=sharing",
-      "20262.0": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
       "2026-10-01 00:00:00": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing",
       "01/10/2026 (Sem. 20262)": "https://drive.google.com/file/d/1CeT-Idh4BF0ZHLVTO13r5AZjRNYoJZlS/view?usp=sharing"
     }
