@@ -1,27 +1,27 @@
 /* ==========================================================================
    SIGECA - APLICACIÓN PRINCIPAL & ENRUTADOR (SPA Controller)
    ========================================================================== */
-import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261218.TRANSPARENCIA_INF073";
-import { db } from "./services/db.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderWelcomePage } from "./pages/welcome.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderSidebar } from "./components/sidebar.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderHeader } from "./components/header.js?v=20261218.TRANSPARENCIA_INF073";
-import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261218.TRANSPARENCIA_INF073";
+import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261221.WHATSAPP_OG";
+import { db } from "./services/db.js?v=20261221.WHATSAPP_OG";
+import { renderWelcomePage } from "./pages/welcome.js?v=20261221.WHATSAPP_OG";
+import { renderSidebar } from "./components/sidebar.js?v=20261221.WHATSAPP_OG";
+import { renderHeader } from "./components/header.js?v=20261221.WHATSAPP_OG";
+import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261221.WHATSAPP_OG";
 
 // Páginas cargadas dinámicamente
-import { renderDashboardPage } from "./pages/dashboard.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderMallaPage } from "./pages/malla.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderPlanPage } from "./pages/plan.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261218.TRANSPARENCIA_INF073";
+import { renderDashboardPage } from "./pages/dashboard.js?v=20261221.WHATSAPP_OG";
+import { renderMallaPage } from "./pages/malla.js?v=20261221.WHATSAPP_OG";
+import { renderPlanPage } from "./pages/plan.js?v=20261221.WHATSAPP_OG";
+import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261221.WHATSAPP_OG";
 
-import { renderEncuestasPage } from "./pages/encuestas.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderPromptsPage } from "./pages/prompts.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderUsuariosPage } from "./pages/usuarios.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261218.TRANSPARENCIA_INF073";
-import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261218.TRANSPARENCIA_INF073";
+import { renderEncuestasPage } from "./pages/encuestas.js?v=20261221.WHATSAPP_OG";
+import { renderPromptsPage } from "./pages/prompts.js?v=20261221.WHATSAPP_OG";
+import { renderUsuariosPage } from "./pages/usuarios.js?v=20261221.WHATSAPP_OG";
+import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261221.WHATSAPP_OG";
+import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261221.WHATSAPP_OG";
+import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261221.WHATSAPP_OG";
+import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261221.WHATSAPP_OG";
+import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261221.WHATSAPP_OG";
 
 class AppController {
   constructor() {
