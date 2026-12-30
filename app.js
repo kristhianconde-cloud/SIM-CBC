@@ -1,27 +1,27 @@
 /* ==========================================================================
    SIGECA - APLICACIÓN PRINCIPAL & ENRUTADOR (SPA Controller)
    ========================================================================== */
-import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261228.PLAN_VIRTUALIDAD";
-import { db } from "./services/db.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderWelcomePage } from "./pages/welcome.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderSidebar } from "./components/sidebar.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderHeader } from "./components/header.js?v=20261228.PLAN_VIRTUALIDAD";
-import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261228.PLAN_VIRTUALIDAD";
+import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261230.VIRT_MODALIDAD";
+import { db } from "./services/db.js?v=20261230.VIRT_MODALIDAD";
+import { renderWelcomePage } from "./pages/welcome.js?v=20261230.VIRT_MODALIDAD";
+import { renderSidebar } from "./components/sidebar.js?v=20261230.VIRT_MODALIDAD";
+import { renderHeader } from "./components/header.js?v=20261230.VIRT_MODALIDAD";
+import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261230.VIRT_MODALIDAD";
 
 // Páginas cargadas dinámicamente
-import { renderDashboardPage } from "./pages/dashboard.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderMallaPage } from "./pages/malla.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderPlanPage } from "./pages/plan.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261228.PLAN_VIRTUALIDAD";
+import { renderDashboardPage } from "./pages/dashboard.js?v=20261230.VIRT_MODALIDAD";
+import { renderMallaPage } from "./pages/malla.js?v=20261230.VIRT_MODALIDAD";
+import { renderPlanPage } from "./pages/plan.js?v=20261230.VIRT_MODALIDAD";
+import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261230.VIRT_MODALIDAD";
 
-import { renderEncuestasPage } from "./pages/encuestas.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderPromptsPage } from "./pages/prompts.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderUsuariosPage } from "./pages/usuarios.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261228.PLAN_VIRTUALIDAD";
-import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261228.PLAN_VIRTUALIDAD";
+import { renderEncuestasPage } from "./pages/encuestas.js?v=20261230.VIRT_MODALIDAD";
+import { renderPromptsPage } from "./pages/prompts.js?v=20261230.VIRT_MODALIDAD";
+import { renderUsuariosPage } from "./pages/usuarios.js?v=20261230.VIRT_MODALIDAD";
+import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261230.VIRT_MODALIDAD";
+import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261230.VIRT_MODALIDAD";
+import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261230.VIRT_MODALIDAD";
+import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261230.VIRT_MODALIDAD";
+import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261230.VIRT_MODALIDAD";
 
 class AppController {
   constructor() {

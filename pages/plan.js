@@ -601,21 +601,23 @@ export async function renderPlanPage(container, userRole = "admin") {
     const countSemipresencial = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "semipresencial").length;
     const countDistancia = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "a distancia / no presencial").length;
 
-    // Estadística de Virtualidad en Programas Presenciales
-    const presencialesConVirtualidad = presencialesList.filter(p => {
-      const v = parseVirtualidadPct(p);
-      return v !== null && v > 0;
+    // Virtualidad desglosada por modalidad (Presencial / Semipresencial / A Distancia)
+    const modalidadesVirt = [
+      { key: "presencial", label: "Presencial", color: "#3b82f6" },
+      { key: "semipresencial", label: "Semipresencial", color: "#8b5cf6" },
+      { key: "a distancia / no presencial", label: "A Distancia", color: "#06b6d4" }
+    ].map(m => {
+      const list = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === m.key);
+      const con = list.filter(p => { const v = parseVirtualidadPct(p); return v !== null && v > 0; });
+      const sin = list.filter(p => !con.includes(p));
+      const pct = list.length > 0 ? Math.round((con.length / list.length) * 10000) / 100 : 0;
+      const avg = con.length > 0 ? Math.round((con.reduce((acc, p) => acc + (parseVirtualidadPct(p) || 0), 0) / con.length) * 100) / 100 : 0;
+      return { ...m, list, con, sin, pct, avg };
     });
-    const presencialesSinVirtualidad = presencialesList.filter(p => {
-      const v = parseVirtualidadPct(p);
-      return v === null || v <= 0;
-    });
-    const presencialesConVirtActivos = presencialesConVirtualidad.filter(p => p.estado === "ACTIVO");
-    const pctPresConVirt = countPresencial > 0 ? Math.round((presencialesConVirtualidad.length / countPresencial) * 10000) / 100 : 0;
-    const pctPresSinVirt = countPresencial > 0 ? Math.round((presencialesSinVirtualidad.length / countPresencial) * 10000) / 100 : 0;
-    const avgVirtualidadPresencial = presencialesConVirtualidad.length > 0
-      ? Math.round((presencialesConVirtualidad.reduce((acc, p) => acc + (parseVirtualidadPct(p) || 0), 0) / presencialesConVirtualidad.length) * 100) / 100
-      : 0;
+    const totalVirtProgs = modalidadesVirt.reduce((a, m) => a + m.list.length, 0);
+    const totalVirtCon = modalidadesVirt.reduce((a, m) => a + m.con.length, 0);
+    const totalVirtSin = totalVirtProgs - totalVirtCon;
+    const totalVirtPct = totalVirtProgs > 0 ? Math.round((totalVirtCon / totalVirtProgs) * 10000) / 100 : 0;
 
     // Matriz de actualización por Tipo de Programa (solo Activos)
     const levels = ["Pregrado", "Maestría", "Doctorado", "Segunda Especialidad"];
@@ -670,10 +672,11 @@ export async function renderPlanPage(container, userRole = "admin") {
       { label: "A Distancia", value: countDistancia, color: "#06b6d4" }
     ], 380, 220);
 
-    const presencialVirtualChartSvg = generate3DBarChartSVG([
-      { label: "Con Virtualidad", value: presencialesConVirtualidad.length, color: "#38bdf8" },
-      { label: "Sin Virtualidad", value: presencialesSinVirtualidad.length, color: "#64748b" }
-    ], 380, 220);
+    const presencialVirtualChartSvg = generate3DBarChartSVG(
+      modalidadesVirt.map(m => ({ label: m.label, value: m.con.length, color: m.color })),
+      380,
+      220
+    );
 
     // NUEVO: Programas declarados por año (solo activos)
     const declaredYears = ["2021", "2022", "2023", "2024", "2025", "2026"];
@@ -876,10 +879,6 @@ export async function renderPlanPage(container, userRole = "admin") {
                 <span style="color: var(--text-300);">Presencial:</span>
                 <span class="badge-status info" style="font-weight: bold; background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: rgba(59, 130, 246, 0.2);">${countPresencial} programas</span>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.15rem 0 0.35rem 0.85rem; border-bottom: 1px dashed rgba(255,255,255,0.06); font-size: 0.76rem;">
-                <span style="color: #38bdf8; font-weight: 600;">↳ Presenciales con virtualidad (&gt; 0%):</span>
-                <span style="font-weight: 800; color: #38bdf8;">${presencialesConVirtualidad.length} prog. (${pctPresConVirt}%)</span>
-              </div>
               <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
                 <span style="color: var(--text-300);">Semipresencial:</span>
                 <span class="badge-status info" style="font-weight: bold; background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.2);">${countSemipresencial} programas</span>
@@ -947,40 +946,47 @@ export async function renderPlanPage(container, userRole = "admin") {
           </div>
         </div>
 
-        <!-- CARD 7: PROGRAMAS PRESENCIALES CON VIRTUALIDAD -->
-        <div class="card" id="card-presenciales-virtualidad" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+        <!-- CARD 7: VIRTUALIDAD POR MODALIDAD -->
+        <div class="card" id="card-virtualidad-modalidad" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 8px;">
               <i data-lucide="monitor" style="color: #38bdf8;"></i>
-              <span>Programas Presenciales con Virtualidad</span>
+              <span>Virtualidad por Modalidad</span>
             </h3>
+            <p style="font-size: 0.75rem; color: var(--text-300); margin-bottom: 1rem; line-height: 1.3;">Programas que declaran un porcentaje de virtualidad mayor a 0% en cada modalidad.</p>
 
-            <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.1rem;">
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
-                  <span style="color: var(--text-200); font-weight: 600;">Presenciales con Virtualidad (&gt; 0%)</span>
-                  <span style="color: #38bdf8; font-weight: 800;">${presencialesConVirtualidad.length} / ${countPresencial} (${pctPresConVirt}%)</span>
-                </div>
-                <div class="progress-percentage-bar" style="height: 8px; background-color: var(--bg-dark-800); border-radius: 4px; overflow: hidden;">
-                  <div class="progress-percentage-fill" style="width: ${pctPresConVirt}%; background-color: #38bdf8; height: 100%;"></div>
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.74rem; background-color: var(--bg-dark-900); padding: 0.55rem; border-radius: 6px; border: 1px solid var(--border-color); margin-top: 0.2rem;">
-                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-                  <span style="color: var(--text-300);">Activos c/ Virt.</span>
-                  <span style="font-weight: 800; color: var(--color-cumple);">${presencialesConVirtActivos.length} prog.</span>
-                </div>
-                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-                  <span style="color: var(--text-300);">Sin Virtualidad</span>
-                  <span style="font-weight: 800; color: var(--text-200);">${presencialesSinVirtualidad.length} (${pctPresSinVirt}%)</span>
-                </div>
-                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-                  <span style="color: var(--text-300);">Promedio Virt.</span>
-                  <span style="font-weight: 800; color: #38bdf8;">${avgVirtualidadPresencial}%</span>
-                </div>
-              </div>
-            </div>
+            <table class="summary-table" style="background-color: var(--bg-dark-900); font-size: 0.82rem; margin: 0 0 1.25rem 0; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+              <thead>
+                <tr style="background-color: rgba(255,255,255,0.02);">
+                  <th style="padding: 0.55rem 0.6rem; text-align: left;">Modalidad</th>
+                  <th class="text-center" style="padding: 0.55rem 0.4rem;">Programas</th>
+                  <th class="text-center" style="padding: 0.55rem 0.4rem; color: #38bdf8;">Con virtualidad</th>
+                  <th class="text-center" style="padding: 0.55rem 0.4rem;">Sin virtualidad</th>
+                  <th class="text-center" style="padding: 0.55rem 0.4rem; color: #38bdf8;">% con virt.</th>
+                  <th class="text-center" style="padding: 0.55rem 0.4rem;">Prom. virt.</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${modalidadesVirt.map(m => `
+                  <tr style="border-bottom: 1px solid var(--border-color);">
+                    <td style="padding: 0.6rem; font-weight: 700; color: ${m.color};">${m.label}</td>
+                    <td class="text-center" style="font-weight: 700; color: var(--text-100);">${m.list.length}</td>
+                    <td class="text-center" style="font-weight: 800; color: #38bdf8;">${m.con.length}</td>
+                    <td class="text-center" style="font-weight: 700; color: var(--text-300);">${m.sin.length}</td>
+                    <td class="text-center" style="font-weight: 800; color: #38bdf8;">${m.pct}%</td>
+                    <td class="text-center" style="font-weight: 700; color: var(--text-200);">${m.con.length > 0 ? m.avg + '%' : '—'}</td>
+                  </tr>
+                `).join("")}
+                <tr style="background-color: rgba(255, 255, 255, 0.02); font-weight: bold; border-top: 1.5px solid var(--border-color);">
+                  <td style="padding: 0.6rem; font-weight: 800;">Total</td>
+                  <td class="text-center" style="font-weight: 800; color: var(--text-100);">${totalVirtProgs}</td>
+                  <td class="text-center" style="font-weight: 900; color: #38bdf8;">${totalVirtCon}</td>
+                  <td class="text-center" style="font-weight: 800; color: var(--text-300);">${totalVirtSin}</td>
+                  <td class="text-center" style="font-weight: 900; color: #38bdf8;">${totalVirtPct}%</td>
+                  <td class="text-center" style="font-weight: 700; color: var(--text-200);">—</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <!-- Gráfico 3D -->
@@ -1203,14 +1209,11 @@ export async function renderPlanPage(container, userRole = "admin") {
       return activos.filter(p => p.enviadoSunedu === label);
     });
 
-    // Vincular Card 7: Programas Presenciales con Virtualidad
-    const cardPresVirtual = statsContainer.querySelector("#card-presenciales-virtualidad");
-    bindChartClickEvents(cardPresVirtual, (label) => {
-      if (label === "Con Virtualidad") {
-        return presencialesConVirtualidad;
-      } else {
-        return presencialesSinVirtualidad;
-      }
+    // Vincular Card 7: Virtualidad por Modalidad (barra = programas con virtualidad de esa modalidad)
+    const cardVirtModalidad = statsContainer.querySelector("#card-virtualidad-modalidad");
+    bindChartClickEvents(cardVirtModalidad, (label) => {
+      const m = modalidadesVirt.find(x => x.label === label);
+      return m ? m.con : [];
     });
 
     // Vincular Card 5: Detalle por Nivel
@@ -1577,11 +1580,6 @@ export async function renderPlanPage(container, userRole = "admin") {
                 <td>Presencial</td>
                 <td class="text-center">${countPresencial}</td>
                 <td class="text-center">${totalProgs > 0 ? Math.round((countPresencial / totalProgs) * 10000) / 100 : 0}%</td>
-              </tr>
-              <tr style="background-color: #f0f9ff; color: #0369a1;">
-                <td style="padding-left: 24px;">↳ <em>De los cuales: Presenciales con Virtualidad (&gt; 0%)</em></td>
-                <td class="text-center" style="font-weight: bold;">${presencialesConVirtualidad.length}</td>
-                <td class="text-center" style="font-weight: bold;">${pctPresConVirt}% (sobre presenciales)</td>
               </tr>
               <tr>
                 <td>Semipresencial</td>
