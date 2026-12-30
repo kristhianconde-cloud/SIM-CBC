@@ -955,38 +955,40 @@ export async function renderPlanPage(container, userRole = "admin") {
             </h3>
             <p style="font-size: 0.75rem; color: var(--text-300); margin-bottom: 1rem; line-height: 1.3;">Programas que declaran un porcentaje de virtualidad mayor a 0% en cada modalidad.</p>
 
-            <table class="summary-table" style="background-color: var(--bg-dark-900); font-size: 0.82rem; margin: 0 0 1.25rem 0; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
-              <thead>
-                <tr style="background-color: rgba(255,255,255,0.02);">
-                  <th style="padding: 0.55rem 0.6rem; text-align: left;">Modalidad</th>
-                  <th class="text-center" style="padding: 0.55rem 0.4rem;">Programas</th>
-                  <th class="text-center" style="padding: 0.55rem 0.4rem; color: #38bdf8;">Con virtualidad</th>
-                  <th class="text-center" style="padding: 0.55rem 0.4rem;">Sin virtualidad</th>
-                  <th class="text-center" style="padding: 0.55rem 0.4rem; color: #38bdf8;">% con virt.</th>
-                  <th class="text-center" style="padding: 0.55rem 0.4rem;">Prom. virt.</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${modalidadesVirt.map(m => `
-                  <tr style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 0.6rem; font-weight: 700; color: ${m.color};">${m.label}</td>
-                    <td class="text-center" style="font-weight: 700; color: var(--text-100);">${m.list.length}</td>
-                    <td class="text-center" style="font-weight: 800; color: #38bdf8;">${m.con.length}</td>
-                    <td class="text-center" style="font-weight: 700; color: var(--text-300);">${m.sin.length}</td>
-                    <td class="text-center" style="font-weight: 800; color: #38bdf8;">${m.pct}%</td>
-                    <td class="text-center" style="font-weight: 700; color: var(--text-200);">${m.con.length > 0 ? m.avg + '%' : '—'}</td>
+            <div style="overflow-x: auto; margin-bottom: 1.25rem;">
+              <table class="summary-table" style="background-color: var(--bg-dark-900); font-size: 0.78rem; margin: 0; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+                <thead>
+                  <tr style="background-color: rgba(255,255,255,0.02);">
+                    <th style="padding: 0.5rem 0.55rem; text-align: left; font-size: 0.72rem;">Modalidad</th>
+                    <th class="text-center" style="padding: 0.5rem 0.35rem; font-size: 0.72rem;">Total</th>
+                    <th class="text-center" style="padding: 0.5rem 0.35rem; color: #38bdf8; font-size: 0.72rem;">Con Virt.</th>
+                    <th class="text-center" style="padding: 0.5rem 0.35rem; font-size: 0.72rem;">Sin Virt.</th>
+                    <th class="text-center" style="padding: 0.5rem 0.35rem; color: #38bdf8; font-size: 0.72rem;">% Virt.</th>
+                    <th class="text-center" style="padding: 0.5rem 0.35rem; font-size: 0.72rem;">Prom.</th>
                   </tr>
-                `).join("")}
-                <tr style="background-color: rgba(255, 255, 255, 0.02); font-weight: bold; border-top: 1.5px solid var(--border-color);">
-                  <td style="padding: 0.6rem; font-weight: 800;">Total</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--text-100);">${totalVirtProgs}</td>
-                  <td class="text-center" style="font-weight: 900; color: #38bdf8;">${totalVirtCon}</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--text-300);">${totalVirtSin}</td>
-                  <td class="text-center" style="font-weight: 900; color: #38bdf8;">${totalVirtPct}%</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-200);">—</td>
-                </tr>
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  ${modalidadesVirt.map(m => `
+                    <tr class="virt-mod-row" data-mod-label="${m.label}" style="border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='rgba(56,189,248,0.06)'" onmouseout="this.style.backgroundColor='transparent'" title="Clic para listar programas con virtualidad en ${m.label}">
+                      <td style="padding: 0.52rem 0.55rem; font-weight: 700; color: ${m.color}; white-space: nowrap;">${m.label}</td>
+                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-100);">${m.list.length}</td>
+                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: #38bdf8;">${m.con.length}</td>
+                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-300);">${m.sin.length}</td>
+                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: #38bdf8;">${m.pct}%</td>
+                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-200);">${m.con.length > 0 ? m.avg + '%' : '—'}</td>
+                    </tr>
+                  `).join("")}
+                  <tr style="background-color: rgba(255, 255, 255, 0.02); font-weight: bold; border-top: 1.5px solid var(--border-color);">
+                    <td style="padding: 0.52rem 0.55rem; font-weight: 800;">Total</td>
+                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: var(--text-100);">${totalVirtProgs}</td>
+                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 900; color: #38bdf8;">${totalVirtCon}</td>
+                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: var(--text-300);">${totalVirtSin}</td>
+                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 900; color: #38bdf8;">${totalVirtPct}%</td>
+                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-200);">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <!-- Gráfico 3D -->
@@ -1209,12 +1211,21 @@ export async function renderPlanPage(container, userRole = "admin") {
       return activos.filter(p => p.enviadoSunedu === label);
     });
 
-    // Vincular Card 7: Virtualidad por Modalidad (barra = programas con virtualidad de esa modalidad)
+    // Vincular Card 7: Virtualidad por Modalidad (barra o fila = programas con virtualidad de esa modalidad)
     const cardVirtModalidad = statsContainer.querySelector("#card-virtualidad-modalidad");
     bindChartClickEvents(cardVirtModalidad, (label) => {
       const m = modalidadesVirt.find(x => x.label === label);
       return m ? m.con : [];
     });
+    if (cardVirtModalidad) {
+      cardVirtModalidad.querySelectorAll(".virt-mod-row").forEach(rowEl => {
+        rowEl.onclick = () => {
+          const lbl = rowEl.getAttribute("data-mod-label");
+          const barEl = cardVirtModalidad.querySelector(`.bar-3d-group[data-label="${lbl}"]`);
+          if (barEl) barEl.dispatchEvent(new Event("click"));
+        };
+      });
+    }
 
     // Vincular Card 5: Detalle por Nivel
     const cardDetalle = statsContainer.querySelector("#card-detalle-distribucion");
@@ -1595,6 +1606,40 @@ export async function renderPlanPage(container, userRole = "admin") {
                 <td>Total Programas</td>
                 <td class="text-center">${countPresencial + countSemipresencial + countDistancia}</td>
                 <td class="text-center">100.00%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>3.1. Desglose de Virtualidad por Modalidad (&gt; 0%)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Modalidad</th>
+                <th style="text-align: center;">Total Programas</th>
+                <th style="text-align: center;">Con Virtualidad</th>
+                <th style="text-align: center;">Sin Virtualidad</th>
+                <th style="text-align: center;">% con Virtualidad</th>
+                <th style="text-align: center;">Promedio Virt.</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${modalidadesVirt.map(m => `
+                <tr>
+                  <td style="font-weight: bold;">${m.label}</td>
+                  <td class="text-center">${m.list.length}</td>
+                  <td class="text-center" style="font-weight: bold; color: #0078d4;">${m.con.length}</td>
+                  <td class="text-center">${m.sin.length}</td>
+                  <td class="text-center" style="font-weight: bold; color: #0078d4;">${m.pct}%</td>
+                  <td class="text-center">${m.con.length > 0 ? m.avg + '%' : '—'}</td>
+                </tr>
+              `).join("")}
+              <tr class="total-row">
+                <td>Total</td>
+                <td class="text-center">${totalVirtProgs}</td>
+                <td class="text-center">${totalVirtCon}</td>
+                <td class="text-center">${totalVirtSin}</td>
+                <td class="text-center">${totalVirtPct}%</td>
+                <td class="text-center">—</td>
               </tr>
             </tbody>
           </table>
