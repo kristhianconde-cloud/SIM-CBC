@@ -1138,8 +1138,11 @@ class DatabaseService {
   // Cargar base de datos desde el archivo central en el servidor (o fallback estático)
   async loadFromServer() {
     try {
+      let fromLiveApi = false;
       let response = await fetch('/api/db?t=' + Date.now()).catch(() => null);
-      if (!response || !response.ok) {
+      if (response && response.ok) {
+        fromLiveApi = true;
+      } else {
         response = await fetch('./sigeca_db.json?v=' + Date.now()).catch(() => null);
       }
       if (!response || !response.ok) return;
@@ -1177,6 +1180,25 @@ class DatabaseService {
                 console.warn(`SIGECA: Ignorando sobrescritura de ${localKey} con datos vacíos del servidor para proteger datos locales.`);
                 continue;
               }
+            }
+            // En modo estático (GitHub Pages sin /api/db), conservar porcentajeVirtualidad editado localmente en el navegador
+            if (!fromLiveApi && serverKey === "programas" && localValStr && localValStr !== "null" && localValStr !== "undefined") {
+              try {
+                const localProgs = JSON.parse(localValStr);
+                if (Array.isArray(localProgs) && Array.isArray(serverVal)) {
+                  const localVirtMap = {};
+                  localProgs.forEach(lp => {
+                    if (lp && lp.id && lp.porcentajeVirtualidad !== undefined && lp.porcentajeVirtualidad !== null && String(lp.porcentajeVirtualidad).trim() !== "") {
+                      localVirtMap[lp.id] = lp.porcentajeVirtualidad;
+                    }
+                  });
+                  serverVal.forEach(sp => {
+                    if (sp && sp.id && (sp.porcentajeVirtualidad === undefined || sp.porcentajeVirtualidad === null || String(sp.porcentajeVirtualidad).trim() === "") && localVirtMap[sp.id] !== undefined) {
+                      sp.porcentajeVirtualidad = localVirtMap[sp.id];
+                    }
+                  });
+                }
+              } catch (_) {}
             }
             localStorage.setItem(localKey, JSON.stringify(serverVal));
           }

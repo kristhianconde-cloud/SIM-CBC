@@ -1,7 +1,16 @@
 /* ==========================================================================
    SIGECA - PÁGINA PLAN DE ESTUDIOS (Excel Programas y Estadísticas)
    ========================================================================== */
-import { db } from "../services/db.js?v=20260623.5";
+import { db } from "../services/db.js?v=20261228.PLAN_VIRTUALIDAD";
+
+// Helper para extraer valor numérico del porcentaje de virtualidad
+function parseVirtualidadPct(p) {
+  if (!p || p.porcentajeVirtualidad === undefined || p.porcentajeVirtualidad === null) return null;
+  const raw = String(p.porcentajeVirtualidad).trim().replace(/%/g, "").replace(",", ".");
+  if (raw === "") return null;
+  const num = parseFloat(raw);
+  return isNaN(num) ? null : num;
+}
 
 // Helper para generar gráfico de barras 3D interactivo en SVG
 function generate3DBarChartSVG(data, width = 420, height = 240) {
@@ -296,7 +305,7 @@ export async function renderPlanPage(container, userRole = "admin") {
     if (pageItems.length === 0) {
       tableBody.innerHTML = `
         <tr>
-          <td colspan="${isEditable ? 10 : 9}" style="text-align: center; color: var(--text-400); padding: 4rem 1rem;">
+          <td colspan="${isEditable ? 11 : 10}" style="text-align: center; color: var(--text-400); padding: 4rem 1rem;">
             <i data-lucide="search-code" style="width: 40px; height: 40px; margin-bottom: 0.5rem; color: var(--text-400);"></i>
             <p>No se encontraron programas con los filtros seleccionados.</p>
           </td>
@@ -306,13 +315,23 @@ export async function renderPlanPage(container, userRole = "admin") {
       tableBody.innerHTML = pageItems.map((p, index) => {
         const estadoClass = p.estado === "ACTIVO" ? "cumple" : "nocumple";
         
-        let enviadoClass = "en-proceso";
-        if (p.enviadoSunedu === "SI" || p.enviadoSunedu === "SÍ" || (p.enviadoSunedu && p.enviadoSunedu.length > 2 && p.enviadoSunedu !== "NO")) {
-          enviadoClass = "cumple";
-        } else if (p.enviadoSunedu === "NO") {
-          enviadoClass = "nocumple";
+        const isEnviadoOk = p.enviadoSunedu === "SI" || p.enviadoSunedu === "SÍ" || (p.enviadoSunedu && String(p.enviadoSunedu).trim().length > 2 && p.enviadoSunedu !== "NO");
+        const enviadoClass = isEnviadoOk ? "cumple" : "nocumple";
+        const enviadoText = (p.enviadoSunedu && String(p.enviadoSunedu).trim() !== "") ? p.enviadoSunedu : "NO";
+        const enviadoStyle = isEnviadoOk
+          ? "font-size: 0.82rem; font-weight: 800; padding: 0.28rem 0.72rem; letter-spacing: 0.4px;"
+          : "font-size: 0.82rem; font-weight: 800; padding: 0.28rem 0.72rem; letter-spacing: 0.4px; background-color: rgba(148, 163, 184, 0.12); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.28);";
+
+        const virtNum = parseVirtualidadPct(p);
+        let virtualidadHtml = `<span style="font-size: 0.82rem; color: var(--text-400); font-weight: 600;">—</span>`;
+        if (virtNum !== null) {
+          const virtFmt = Number.isInteger(virtNum) ? `${virtNum}%` : `${Math.round(virtNum * 100) / 100}%`;
+          if (virtNum > 0) {
+            virtualidadHtml = `<span class="badge-status" style="font-size: 0.82rem; font-weight: 800; padding: 0.28rem 0.72rem; background-color: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); text-transform: none;">${virtFmt}</span>`;
+          } else {
+            virtualidadHtml = `<span class="badge-status" style="font-size: 0.82rem; font-weight: 700; padding: 0.25rem 0.65rem; background-color: rgba(148, 163, 184, 0.1); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.22); text-transform: none;">0%</span>`;
+          }
         }
-        const enviadoText = p.enviadoSunedu || "NO";
 
         let year = NaN;
         if (p.anoResolucion) {
@@ -405,10 +424,13 @@ export async function renderPlanPage(container, userRole = "admin") {
             <td style="font-size: 0.8rem; color: var(--text-300);">${p.facultad}</td>
             <td style="font-size: 0.8rem; color: var(--text-300);">${p.tipo}</td>
             <td class="text-center">
-              <span class="badge-status ${estadoClass}" style="font-size: 0.65rem; padding: 0.15rem 0.5rem;">${p.estado}</span>
+              <span class="badge-status ${estadoClass}" style="font-size: 0.82rem; font-weight: 800; padding: 0.28rem 0.72rem; letter-spacing: 0.4px;">${p.estado}</span>
             </td>
             <td class="text-center">
-              <span class="badge-status ${enviadoClass}" style="font-size: 0.65rem; padding: 0.15rem 0.5rem;">${enviadoText}</span>
+              <span class="badge-status ${enviadoClass}" style="${enviadoStyle}">${enviadoText}</span>
+            </td>
+            <td class="text-center">
+              ${virtualidadHtml}
             </td>
             <td class="text-center" style="font-weight: 600; font-size: 0.8rem;">
               ${(() => {
@@ -574,9 +596,26 @@ export async function renderPlanPage(container, userRole = "admin") {
     const pctNoActualizados = totalProgs > 0 ? (noActualizados.length / totalProgs) * 100 : 0;
 
     // Ratios por Modalidad
-    const countPresencial = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "presencial").length;
+    const presencialesList = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "presencial");
+    const countPresencial = presencialesList.length;
     const countSemipresencial = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "semipresencial").length;
     const countDistancia = statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "a distancia / no presencial").length;
+
+    // Estadística de Virtualidad en Programas Presenciales
+    const presencialesConVirtualidad = presencialesList.filter(p => {
+      const v = parseVirtualidadPct(p);
+      return v !== null && v > 0;
+    });
+    const presencialesSinVirtualidad = presencialesList.filter(p => {
+      const v = parseVirtualidadPct(p);
+      return v === null || v <= 0;
+    });
+    const presencialesConVirtActivos = presencialesConVirtualidad.filter(p => p.estado === "ACTIVO");
+    const pctPresConVirt = countPresencial > 0 ? Math.round((presencialesConVirtualidad.length / countPresencial) * 10000) / 100 : 0;
+    const pctPresSinVirt = countPresencial > 0 ? Math.round((presencialesSinVirtualidad.length / countPresencial) * 10000) / 100 : 0;
+    const avgVirtualidadPresencial = presencialesConVirtualidad.length > 0
+      ? Math.round((presencialesConVirtualidad.reduce((acc, p) => acc + (parseVirtualidadPct(p) || 0), 0) / presencialesConVirtualidad.length) * 100) / 100
+      : 0;
 
     // Matriz de actualización por Tipo de Programa (solo Activos)
     const levels = ["Pregrado", "Maestría", "Doctorado", "Segunda Especialidad"];
@@ -629,6 +668,11 @@ export async function renderPlanPage(container, userRole = "admin") {
       { label: "Presencial", value: countPresencial, color: "#3b82f6" },
       { label: "Semipresencial", value: countSemipresencial, color: "#8b5cf6" },
       { label: "A Distancia", value: countDistancia, color: "#06b6d4" }
+    ], 380, 220);
+
+    const presencialVirtualChartSvg = generate3DBarChartSVG([
+      { label: "Con Virtualidad", value: presencialesConVirtualidad.length, color: "#38bdf8" },
+      { label: "Sin Virtualidad", value: presencialesSinVirtualidad.length, color: "#64748b" }
     ], 380, 220);
 
     // NUEVO: Programas declarados por año (solo activos)
@@ -832,6 +876,10 @@ export async function renderPlanPage(container, userRole = "admin") {
                 <span style="color: var(--text-300);">Presencial:</span>
                 <span class="badge-status info" style="font-weight: bold; background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: rgba(59, 130, 246, 0.2);">${countPresencial} programas</span>
               </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.15rem 0 0.35rem 0.85rem; border-bottom: 1px dashed rgba(255,255,255,0.06); font-size: 0.76rem;">
+                <span style="color: #38bdf8; font-weight: 600;">↳ Presenciales con virtualidad (&gt; 0%):</span>
+                <span style="font-weight: 800; color: #38bdf8;">${presencialesConVirtualidad.length} prog. (${pctPresConVirt}%)</span>
+              </div>
               <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
                 <span style="color: var(--text-300);">Semipresencial:</span>
                 <span class="badge-status info" style="font-weight: bold; background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.2);">${countSemipresencial} programas</span>
@@ -885,6 +933,59 @@ export async function renderPlanPage(container, userRole = "admin") {
           <!-- Gráfico 3D -->
           <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
             ${declaredYearChartSvg}
+          </div>
+
+          <!-- Lista Detallada de Programas -->
+          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
+              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
+            </div>
+            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
+              <!-- Se llena con JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 7: PROGRAMAS PRESENCIALES CON VIRTUALIDAD -->
+        <div class="card" id="card-presenciales-virtualidad" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="monitor" style="color: #38bdf8;"></i>
+              <span>Programas Presenciales con Virtualidad</span>
+            </h3>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.1rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
+                  <span style="color: var(--text-200); font-weight: 600;">Presenciales con Virtualidad (&gt; 0%)</span>
+                  <span style="color: #38bdf8; font-weight: 800;">${presencialesConVirtualidad.length} / ${countPresencial} (${pctPresConVirt}%)</span>
+                </div>
+                <div class="progress-percentage-bar" style="height: 8px; background-color: var(--bg-dark-800); border-radius: 4px; overflow: hidden;">
+                  <div class="progress-percentage-fill" style="width: ${pctPresConVirt}%; background-color: #38bdf8; height: 100%;"></div>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.74rem; background-color: var(--bg-dark-900); padding: 0.55rem; border-radius: 6px; border: 1px solid var(--border-color); margin-top: 0.2rem;">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                  <span style="color: var(--text-300);">Activos c/ Virt.</span>
+                  <span style="font-weight: 800; color: var(--color-cumple);">${presencialesConVirtActivos.length} prog.</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                  <span style="color: var(--text-300);">Sin Virtualidad</span>
+                  <span style="font-weight: 800; color: var(--text-200);">${presencialesSinVirtualidad.length} (${pctPresSinVirt}%)</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                  <span style="color: var(--text-300);">Promedio Virt.</span>
+                  <span style="font-weight: 800; color: #38bdf8;">${avgVirtualidadPresencial}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico 3D -->
+          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
+            ${presencialVirtualChartSvg}
           </div>
 
           <!-- Lista Detallada de Programas -->
@@ -1035,16 +1136,24 @@ export async function renderPlanPage(container, userRole = "admin") {
                   `<span style="font-size: 0.58rem; color: #f43f5e; font-weight: 800; margin-left: 1px; text-transform: uppercase;">Obs</span>` +
                 `</span>` : '';
 
+              const vPct = parseVirtualidadPct(p);
+              const virtBadgeHtml = (vPct !== null && vPct > 0)
+                ? `<span class="badge-status" style="font-size: 0.68rem; padding: 0.15rem 0.45rem; font-weight: 800; background-color: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); text-transform: none;">Virt: ${vPct}%</span>`
+                : "";
+
               return `
-                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-dark-800); padding: 0.5rem 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-dark-800); padding: 0.5rem 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.75rem; gap: 8px;">
                   <div style="display: flex; flex-direction: column; gap: 2px;">
                     <span style="font-weight: 700; color: var(--text-100); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                       <span>${p.codigo} - ${p.nombre}</span>
                       ${obsHtml}
                     </span>
-                    <span style="font-size: 0.65rem; color: var(--text-400);">${p.facultad} • Resol: ${p.resolucionUltimaActualizacion || 'Sin resolución'}</span>
+                    <span style="font-size: 0.65rem; color: var(--text-400);">${p.facultad} • ${p.estado} • Resol: ${p.resolucionUltimaActualizacion || 'Sin resolución'}</span>
                   </div>
-                  <span class="badge-status info" style="font-size: 0.65rem; padding: 0.15rem 0.4rem; font-weight: 700;">${ageText}</span>
+                  <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                    ${virtBadgeHtml}
+                    <span class="badge-status info" style="font-size: 0.65rem; padding: 0.15rem 0.4rem; font-weight: 700;">${ageText}</span>
+                  </div>
                 </div>
               `;
             }).join("");
@@ -1092,6 +1201,16 @@ export async function renderPlanPage(container, userRole = "admin") {
     const cardDeclaradosAno = statsContainer.querySelector("#card-declarados-ano");
     bindChartClickEvents(cardDeclaradosAno, (label) => {
       return activos.filter(p => p.enviadoSunedu === label);
+    });
+
+    // Vincular Card 7: Programas Presenciales con Virtualidad
+    const cardPresVirtual = statsContainer.querySelector("#card-presenciales-virtualidad");
+    bindChartClickEvents(cardPresVirtual, (label) => {
+      if (label === "Con Virtualidad") {
+        return presencialesConVirtualidad;
+      } else {
+        return presencialesSinVirtualidad;
+      }
     });
 
     // Vincular Card 5: Detalle por Nivel
@@ -1459,6 +1578,11 @@ export async function renderPlanPage(container, userRole = "admin") {
                 <td class="text-center">${countPresencial}</td>
                 <td class="text-center">${totalProgs > 0 ? Math.round((countPresencial / totalProgs) * 10000) / 100 : 0}%</td>
               </tr>
+              <tr style="background-color: #f0f9ff; color: #0369a1;">
+                <td style="padding-left: 24px;">↳ <em>De los cuales: Presenciales con Virtualidad (&gt; 0%)</em></td>
+                <td class="text-center" style="font-weight: bold;">${presencialesConVirtualidad.length}</td>
+                <td class="text-center" style="font-weight: bold;">${pctPresConVirt}% (sobre presenciales)</td>
+              </tr>
               <tr>
                 <td>Semipresencial</td>
                 <td class="text-center">${countSemipresencial}</td>
@@ -1656,15 +1780,16 @@ export async function renderPlanPage(container, userRole = "admin") {
               <thead>
                 <tr>
                   <th style="width: 6%; text-align: left;">Código</th>
-                  <th style="width: 22%; text-align: left;">Programa Académico</th>
-                  <th style="width: 10%; text-align: left;">Facultad</th>
-                  <th style="width: 10%; text-align: left;">Tipo / Nivel</th>
-                  <th style="width: 8%; text-align: center;">Estado</th>
-                  <th style="width: 10%; text-align: center;">Actualización enviada a SUNEDU</th>
-                  <th style="width: 10%; text-align: center;">Fecha de actualización según resolución</th>
-                  <th style="width: 12%; text-align: center;">Vigencia del plan de estudios</th>
-                  <th style="width: 12%; text-align: center;">Resolución</th>
-                  ${isEditable ? '<th style="width: 8%; text-align: center;">Acciones</th>' : ''}
+                  <th style="width: 20%; text-align: left;">Programa Académico</th>
+                  <th style="width: 9%; text-align: left;">Facultad</th>
+                  <th style="width: 9%; text-align: left;">Tipo / Nivel</th>
+                  <th style="width: 8%; text-align: center; font-size: 0.82rem; color: var(--text-200);">Estado</th>
+                  <th style="width: 10%; text-align: center; font-size: 0.82rem; color: var(--text-200);">Actualización enviada a SUNEDU</th>
+                  <th style="width: 9%; text-align: center; font-size: 0.82rem; color: #38bdf8;">Porcentaje de virtualidad</th>
+                  <th style="width: 9%; text-align: center;">Fecha de actualización según resolución</th>
+                  <th style="width: 11%; text-align: center;">Vigencia del plan de estudios</th>
+                  <th style="width: 11%; text-align: center;">Resolución</th>
+                  ${isEditable ? '<th style="width: 7%; text-align: center;">Acciones</th>' : ''}
                 </tr>
               </thead>
               <tbody id="programas-table-body">
@@ -2382,9 +2507,17 @@ export async function renderPlanPage(container, userRole = "admin") {
                   </select>
                 </div>
                 <div class="form-group">
-                  <label for="p-resol-act">Resolución de Última Actualización</label>
-                  <input type="text" id="p-resol-act" class="input-control" placeholder="RES Nº 285-2022-UPT-CU" value="${prog ? prog.resolucionUltimaActualizacion : ''}">
+                  <label for="p-porcentaje-virtualidad">Porcentaje de Virtualidad (%)</label>
+                  <div style="position: relative; display: flex; align-items: center;">
+                    <input type="number" id="p-porcentaje-virtualidad" class="input-control" placeholder="Ej. 15, 18.5 o 20 (0 si no tiene)" min="0" max="100" step="0.01" style="padding-right: 2.2rem;" value="${prog && parseVirtualidadPct(prog) !== null ? parseVirtualidadPct(prog) : ''}">
+                    <span style="position: absolute; right: 12px; color: var(--text-400); font-weight: 700; font-size: 0.85rem; pointer-events: none;">%</span>
+                  </div>
                 </div>
+              </div>
+
+              <div class="form-group">
+                <label for="p-resol-act">Resolución de Última Actualización</label>
+                <input type="text" id="p-resol-act" class="input-control" placeholder="RES Nº 285-2022-UPT-CU" value="${prog ? prog.resolucionUltimaActualizacion : ''}">
               </div>
 
               <div class="form-group">
@@ -2463,6 +2596,13 @@ export async function renderPlanPage(container, userRole = "admin") {
     pForm.onsubmit = async (e) => {
       e.preventDefault();
 
+      const rawVirtInput = portal.querySelector("#p-porcentaje-virtualidad").value.trim().replace(/%/g, "").replace(",", ".");
+      let cleanVirt = "";
+      if (rawVirtInput !== "" && !isNaN(parseFloat(rawVirtInput))) {
+        const clamped = Math.min(100, Math.max(0, parseFloat(rawVirtInput)));
+        cleanVirt = String(Math.round(clamped * 100) / 100);
+      }
+
       const pData = {
         facultad: portal.querySelector("#p-facultad").value,
         codigo: portal.querySelector("#p-codigo").value,
@@ -2472,6 +2612,7 @@ export async function renderPlanPage(container, userRole = "admin") {
         enviadoSunedu: portal.querySelector("#p-enviado").value,
         anoResolucion: portal.querySelector("#p-ano-resolucion").value,
         modalidad: portal.querySelector("#p-modalidad").value,
+        porcentajeVirtualidad: cleanVirt,
         resolucionUltimaActualizacion: portal.querySelector("#p-resol-act").value,
         resolucionLink: portal.querySelector("#p-resol-link").value,
         observaciones: portal.querySelector("#p-obs").value
