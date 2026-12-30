@@ -1,7 +1,7 @@
 /* ==========================================================================
    SIGECA - PÁGINA PLAN DE ESTUDIOS (Excel Programas y Estadísticas)
    ========================================================================== */
-import { db } from "../services/db.js?v=20261228.PLAN_VIRTUALIDAD";
+import { db } from "../services/db.js?v=20261230.PROPUESTA_A_STITCH";
 
 // Helper para extraer valor numérico del porcentaje de virtualidad
 function parseVirtualidadPct(p) {
@@ -203,6 +203,10 @@ export async function renderPlanPage(container, userRole = "admin") {
   let filterEstado = "todos";
   let filterModalidad = "todos";
   let selectedLevelForChart = "Pregrado";
+  let statsStageTab = "modalidad"; // "modalidad" | "actualizacion" | "anios" | "vigencia"
+  let statsDrillKey = "";
+  let statsDrillSearch = "";
+  let statsVigenciaLevel = "todos";
   
   let declaracionesData = [];
   let decSearchQuery = "";
@@ -721,553 +725,737 @@ export async function renderPlanPage(container, userRole = "admin") {
       totalActivos += data.total;
     });
 
-    statsContainer.innerHTML = `
-      <!-- Cabecera de Estadísticas con Selector de Facultad -->
-      <div style="background: var(--bg-dark-900); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 12px; margin-top: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div>
-          <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-100); display: flex; align-items: center; gap: 8px;">
-            <i data-lucide="bar-chart-3" style="color: var(--accent-light); width: 22px; height: 22px;"></i>
-            <span>Resumen Estadístico y Tableros de Control</span>
+    // Auxiliares de formato para Propuesta A (Executive Academic Telemetry)
+    const pctActFmt = (Math.round(pctActualizados * 10) / 10).toFixed(1);
+    const pctNoActFmt = (Math.round(pctNoActualizados * 10) / 10).toFixed(1);
+    const ringCirc = 94.25; // 2 * pi * 15
+    const ringOffset = (ringCirc - (Math.min(100, Math.max(0, pctActualizados)) / 100) * ringCirc).toFixed(2);
+
+    const mPres = modalidadesVirt[0];
+    const mSemi = modalidadesVirt[1];
+    const mDist = modalidadesVirt[2];
+
+    const virtSubParts = [
+      `${mPres.con.length} Presenciales${mPres.con.length > 0 ? ` (prom. ${mPres.avg}%)` : ""}`,
+      `${mSemi.con.length} Semipresencial${mSemi.con.length !== 1 ? "es" : ""}`
+    ];
+    if (mDist.con.length > 0) {
+      virtSubParts.push(`${mDist.con.length} A Distancia`);
+    }
+
+    // Construir catálogo de selecciones posibles para el panel lateral (Drill-Down)
+    const drillCatalog = {};
+
+    // Tab 1: Modalidad y Virtualidad
+    modalidadesVirt.forEach(m => {
+      drillCatalog[`mod:${m.key}:con`] = {
+        title: `Programas con Virtualidad — ${m.label}`,
+        items: m.con,
+        badgeMode: "virt"
+      };
+      drillCatalog[`mod:${m.key}:sin`] = {
+        title: `Sin Virtualidad — ${m.label}`,
+        items: m.sin,
+        badgeMode: "virt"
+      };
+      drillCatalog[`mod:${m.key}:all`] = {
+        title: `Todos los Programas — ${m.label}`,
+        items: m.list,
+        badgeMode: "virt"
+      };
+    });
+    drillCatalog["mod:all:con"] = {
+      title: "Todos los Programas con Virtualidad (> 0%)",
+      items: statsProgs.filter(p => { const v = parseVirtualidadPct(p); return v !== null && v > 0; }),
+      badgeMode: "virt"
+    };
+
+    // Tab 2: Actualización y Actividad
+    drillCatalog["act:sunedu:si"] = {
+      title: "Planes Actualizados (Declarados a SUNEDU)",
+      items: actualizados,
+      badgeMode: "sunedu"
+    };
+    drillCatalog["act:sunedu:no"] = {
+      title: "Planes No Actualizados (Pendientes)",
+      items: noActualizados,
+      badgeMode: "sunedu"
+    };
+    drillCatalog["act:estado:ACTIVO"] = {
+      title: "Portafolio Total — Programas Activos",
+      items: activos,
+      badgeMode: "estado"
+    };
+    drillCatalog["act:estado:INACTIVO"] = {
+      title: "Portafolio Total — Programas Inactivos",
+      items: inactivos,
+      badgeMode: "estado"
+    };
+    const levelRows = [
+      { label: "Pregrado", act: activosPregrado, inact: inactivosPregrado },
+      { label: "Maestría", act: activosMaestria, inact: inactivosMaestria },
+      { label: "Doctorado", act: activosDoctorado, inact: inactivosDoctorado },
+      { label: "Segunda Especialidad", act: activosSE, inact: inactivosSE }
+    ];
+    levelRows.forEach(lr => {
+      drillCatalog[`act:lvl:${lr.label}:ACTIVO`] = {
+        title: `${lr.label} — Programas Activos`,
+        items: lr.act,
+        badgeMode: "estado"
+      };
+      drillCatalog[`act:lvl:${lr.label}:INACTIVO`] = {
+        title: `${lr.label} — Programas Inactivos`,
+        items: lr.inact,
+        badgeMode: "estado"
+      };
+      drillCatalog[`act:lvl:${lr.label}:ALL`] = {
+        title: `${lr.label} — Todos los Programas`,
+        items: [...lr.act, ...lr.inact],
+        badgeMode: "estado"
+      };
+    });
+
+    // Tab 3: Declaraciones por Año (2021–2026)
+    declaredYears.forEach(yr => {
+      drillCatalog[`yr:${yr}`] = {
+        title: `Planes Activos Declarados — Año ${yr}`,
+        items: activos.filter(p => p.enviadoSunedu === yr),
+        badgeMode: "sunedu"
+      };
+    });
+
+    // Tab 4: Semáforo de Vigencia
+    const filterByBand = (list, band) => {
+      if (band === "less3") return list.filter(p => { const a = 2026 - getProgramAge(p); return !isNaN(a) && a < 3; });
+      if (band === "equal3") return list.filter(p => { const a = 2026 - getProgramAge(p); return !isNaN(a) && a === 3; });
+      if (band === "range4to6") return list.filter(p => { const a = 2026 - getProgramAge(p); return !isNaN(a) && a >= 4 && a <= 6; });
+      if (band === "more6") return list.filter(p => { const a = 2026 - getProgramAge(p); return isNaN(a) || a >= 7; });
+      return list;
+    };
+    const bandLabels = {
+      less3: "< 3 años (Vigente)",
+      equal3: "3 años (Próx. Vencer)",
+      range4to6: "4 a 6 años (En riesgo)",
+      more6: "7 a + años (Obsoleto)",
+      all: "Todos los Activos"
+    };
+    ["todos", ...levels].forEach(lv => {
+      const baseList = lv === "todos" ? activos : activos.filter(p => p.tipo === lv);
+      const lvTitle = lv === "todos" ? "Todos los Niveles" : lv;
+      Object.keys(bandLabels).forEach(bKey => {
+        drillCatalog[`vig:${lv}:${bKey}`] = {
+          title: `Vigencia ${bandLabels[bKey]} — ${lvTitle}`,
+          items: filterByBand(baseList, bKey),
+          badgeMode: "vigencia"
+        };
+      });
+    });
+
+    // Determinar selección por defecto coherente con la pestaña activa
+    const defaultKeyForTab = (tab) => {
+      if (tab === "modalidad") {
+        if (mPres.con.length > 0) return "mod:presencial:con";
+        if (totalVirtCon > 0) return "mod:all:con";
+        return "mod:presencial:all";
+      }
+      if (tab === "actualizacion") return "act:sunedu:si";
+      if (tab === "anios") {
+        const bestYr = [...declaredYears].reverse().find(y => declaredYearCounts[y] > 0) || "2025";
+        return `yr:${bestYr}`;
+      }
+      if (tab === "vigencia") return `vig:${statsVigenciaLevel}:less3`;
+      return "mod:presencial:con";
+    };
+
+    const tabPrefixMap = { modalidad: "mod:", actualizacion: "act:", anios: "yr:", vigencia: "vig:" };
+    if (!statsDrillKey || !drillCatalog[statsDrillKey] || !statsDrillKey.startsWith(tabPrefixMap[statsStageTab])) {
+      statsDrillKey = defaultKeyForTab(statsStageTab);
+    }
+
+    const activeDrill = drillCatalog[statsDrillKey] || { title: "Programas Seleccionados", items: [], badgeMode: "virt" };
+
+    // Renderizador parcial de ítems del panel derecho (permite filtrar sin perder foco del input)
+    const renderDrillItemsHtml = (queryText) => {
+      const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const q = norm(queryText).trim();
+      const list = activeDrill.items.filter(p => {
+        if (!q) return true;
+        return norm(p.nombre).includes(q) || norm(p.codigo).includes(q) || norm(p.facultad).includes(q) || norm(p.resolucionUltimaActualizacion).includes(q);
+      });
+
+      if (list.length === 0) {
+        return `
+          <div style="padding: 2.5rem 1rem; text-align: center; color: var(--text-400); font-size: 0.84rem;">
+            No se encontraron programas para este criterio${q ? ` ("${queryText.replace(/"/g, "&quot;")}")` : ""}.
+          </div>
+        `;
+      }
+
+      return list.map(p => {
+        const vPct = parseVirtualidadPct(p);
+        const age = 2026 - getProgramAge(p);
+        const obsHtml = (p.observaciones && p.observaciones.trim().length > 0)
+          ? `<span style="display: inline-flex; align-items: center; cursor: help; background-color: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.32); padding: 1px 5px; border-radius: 4px; font-size: 0.64rem; color: #fb7185; font-weight: 800; text-transform: uppercase;" title="${p.observaciones.replaceAll('"', '&quot;')}">Obs</span>`
+          : "";
+
+        let rightBadge = "";
+        if (activeDrill.badgeMode === "virt") {
+          if (vPct !== null && vPct > 0) {
+            rightBadge = `<span style="padding: 0.25rem 0.65rem; border-radius: 999px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.32); font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums;">${vPct}%</span>`;
+          } else {
+            rightBadge = `<span style="padding: 0.22rem 0.6rem; border-radius: 999px; background: rgba(148, 163, 184, 0.1); color: var(--text-300); border: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.75rem; font-weight: 700;">${vPct === 0 ? "0%" : "Sin reg."}</span>`;
+          }
+        } else if (activeDrill.badgeMode === "sunedu") {
+          const envTxt = (p.enviadoSunedu && String(p.enviadoSunedu).trim() !== "" && p.enviadoSunedu !== "NO") ? p.enviadoSunedu : "Pendiente";
+          const isOk = envTxt !== "Pendiente";
+          rightBadge = `<span style="padding: 0.24rem 0.65rem; border-radius: 999px; background: ${isOk ? "rgba(16, 185, 129, 0.14)" : "rgba(248, 113, 113, 0.14)"}; color: ${isOk ? "#34d399" : "#f87171"}; border: 1px solid ${isOk ? "rgba(16, 185, 129, 0.3)" : "rgba(248, 113, 113, 0.28)"}; font-size: 0.75rem; font-weight: 800;">${envTxt}</span>`;
+        } else if (activeDrill.badgeMode === "vigencia") {
+          let bCol = "#ef4444";
+          let bBg = "rgba(239, 68, 68, 0.14)";
+          if (!isNaN(age) && age < 3) { bCol = "#34d399"; bBg = "rgba(16, 185, 129, 0.14)"; }
+          else if (!isNaN(age) && age === 3) { bCol = "#60a5fa"; bBg = "rgba(96, 165, 250, 0.14)"; }
+          else if (!isNaN(age) && age <= 6) { bCol = "#fbbf24"; bBg = "rgba(251, 191, 36, 0.14)"; }
+          const ageLbl = isNaN(age) ? "S/F" : `${age} ${age === 1 ? "año" : "años"}`;
+          rightBadge = `<span style="padding: 0.24rem 0.65rem; border-radius: 999px; background: ${bBg}; color: ${bCol}; border: 1px solid ${bCol}44; font-size: 0.75rem; font-weight: 800; white-space: nowrap;">${ageLbl}</span>`;
+        } else {
+          const isAct = p.estado === "ACTIVO";
+          rightBadge = `<span style="padding: 0.24rem 0.65rem; border-radius: 999px; background: ${isAct ? "rgba(16, 185, 129, 0.14)" : "rgba(248, 113, 113, 0.14)"}; color: ${isAct ? "#34d399" : "#f87171"}; border: 1px solid ${isAct ? "rgba(16, 185, 129, 0.3)" : "rgba(248, 113, 113, 0.28)"}; font-size: 0.73rem; font-weight: 800;">${p.estado}</span>`;
+        }
+
+        const extraVirtChip = (activeDrill.badgeMode !== "virt" && vPct !== null && vPct > 0)
+          ? `<span style="padding: 0.18rem 0.5rem; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: #38bdf8; font-size: 0.7rem; font-weight: 700;">Virt. ${vPct}%</span>`
+          : "";
+
+        return `
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0.8rem 0.85rem; border-bottom: 1px solid rgba(148, 163, 184, 0.1); border-radius: 8px; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.03)'" onmouseout="this.style.backgroundColor='transparent'">
+            <div style="min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+              <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span style="font-size: 0.86rem; font-weight: 600; color: var(--text-100); line-height: 1.35;">${p.codigo} · ${p.nombre}</span>
+                ${obsHtml}
+              </div>
+              <span style="font-size: 0.73rem; color: var(--text-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                ${p.facultad} · ${p.tipo}${p.resolucionUltimaActualizacion && p.resolucionUltimaActualizacion !== "--" ? ` · ${p.resolucionUltimaActualizacion}` : ""}
+              </span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+              ${extraVirtChip}
+              ${rightBadge}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    // Contenido dinámico del Panel Izquierdo (62%) según la píldora seleccionada
+    let leftStageHtml = "";
+
+    if (statsStageTab === "modalidad") {
+      const maxModCount = Math.max(...modalidadesVirt.map(m => m.list.length), 1);
+      const modPalette = [
+        { dot: "#38bdf8", bar: "#38bdf8", pillBg: "rgba(56, 189, 248, 0.14)", pillCol: "#7dd3fc" },
+        { dot: "#c4b5fd", bar: "#c4b5fd", pillBg: "rgba(196, 181, 253, 0.15)", pillCol: "#ddd6fe" },
+        { dot: "#94a3b8", bar: "#38bdf8", pillBg: "rgba(148, 163, 184, 0.14)", pillCol: "#cbd5e1" }
+      ];
+
+      leftStageHtml = `
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-100); letter-spacing: -0.01em;">
+            Desglose de Virtualidad por Modalidad
           </h3>
-          <p style="font-size: 0.8rem; color: var(--text-300); margin-top: 2px;">
-            Ratios de actualización de planes, distribución por modalidad y estado de actividad académica.
+          <span style="font-size: 0.8rem; color: var(--text-400); font-weight: 500;">Total: ${totalProgs} planes</span>
+        </div>
+
+        <!-- 3 Tarjetas Horizontales Espaciadas -->
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          ${modalidadesVirt.map((m, idx) => {
+            const pal = modPalette[idx] || modPalette[0];
+            const isSelectedMod = statsDrillKey.startsWith(`mod:${m.key}:`);
+            const defaultTargetKey = m.con.length > 0 ? `mod:${m.key}:con` : `mod:${m.key}:all`;
+            return `
+              <div class="stage-drill-trigger" data-drill="${defaultTargetKey}" style="padding: 1.15rem 1.3rem; border-radius: 12px; background-color: rgba(8, 14, 29, 0.55); border: 1px solid ${isSelectedMod ? "rgba(56, 189, 248, 0.55)" : "var(--border-color)"}; box-shadow: ${isSelectedMod ? "0 0 0 1px rgba(56, 189, 248, 0.18)" : "none"}; display: flex; flex-direction: column; gap: 0.75rem; cursor: pointer; transition: border-color 0.18s, background-color 0.18s;">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 9px;">
+                    <span style="width: 10px; height: 10px; border-radius: 50%; background-color: ${pal.dot}; display: inline-block;"></span>
+                    <span style="font-size: 0.98rem; font-weight: 700; color: var(--text-100);">${m.label}</span>
+                    <span style="font-size: 0.8rem; color: var(--text-400);">· ${m.list.length} programas totales</span>
+                  </div>
+                  <span style="padding: 0.2rem 0.7rem; border-radius: 999px; background: ${pal.pillBg}; color: ${pal.pillCol}; font-size: 0.76rem; font-weight: 700; font-variant-numeric: tabular-nums;">
+                    ${m.con.length > 0 ? `Promedio: ${m.avg}%` : "—"}
+                  </span>
+                </div>
+
+                <div style="width: 100%; height: 9px; border-radius: 999px; background-color: rgba(148, 163, 184, 0.14); overflow: hidden;">
+                  <div style="height: 100%; width: ${Math.min(100, m.pct)}%; border-radius: 999px; background-color: ${pal.bar}; transition: width 0.35s ease;"></div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.84rem; color: var(--text-300);">
+                  <button type="button" class="stage-drill-trigger" data-drill="mod:${m.key}:con" style="background: ${statsDrillKey === `mod:${m.key}:con` ? "rgba(56, 189, 248, 0.14)" : "transparent"}; border: 1px solid ${statsDrillKey === `mod:${m.key}:con` ? "rgba(56, 189, 248, 0.35)" : "transparent"}; color: inherit; padding: 0.18rem 0.5rem; margin-left: -0.5rem; border-radius: 6px; cursor: pointer; font-size: 0.83rem;">
+                    <strong style="color: ${pal.pillCol}; font-weight: 800;">${m.con.length}</strong> con virtualidad · ${m.pct}%
+                  </button>
+                  <button type="button" class="stage-drill-trigger" data-drill="mod:${m.key}:sin" style="background: ${statsDrillKey === `mod:${m.key}:sin` ? "rgba(148, 163, 184, 0.16)" : "transparent"}; border: 1px solid ${statsDrillKey === `mod:${m.key}:sin` ? "rgba(148, 163, 184, 0.35)" : "transparent"}; color: var(--text-300); padding: 0.18rem 0.5rem; margin-right: -0.5rem; border-radius: 6px; cursor: pointer; font-size: 0.83rem;">
+                    <strong style="color: var(--text-100); font-weight: 700;">${m.sin.length}</strong> sin virtualidad
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Gráfico Comparativo Agrupado Limpio -->
+        <div style="padding: 1.35rem 1.5rem; border-radius: 12px; background-color: rgba(8, 14, 29, 0.55); border: 1px solid var(--border-color);">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 1.1rem;">
+            <span style="font-size: 0.95rem; font-weight: 700; color: var(--text-100);">Comparativa: Total de Planes vs. Con Virtualidad</span>
+            <div style="display: flex; align-items: center; gap: 14px; font-size: 0.76rem; color: var(--text-300);">
+              <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #334155; border: 1px solid #475569;"></span>Total Programas</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 10px; height: 10px; border-radius: 3px; background: #38bdf8;"></span>Con Virtualidad</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: end; height: 155px; padding-top: 22px; border-bottom: 1px solid var(--border-color);">
+            ${modalidadesVirt.map(m => {
+              const totH = Math.max(m.list.length > 0 ? 10 : 3, Math.round((m.list.length / maxModCount) * 112));
+              const conH = m.con.length > 0 ? Math.max(10, Math.round((m.con.length / maxModCount) * 112)) : 3;
+              return `
+                <div style="display: flex; justify-content: center; align-items: flex-end; gap: 12px; height: 100%;">
+                  <div class="stage-drill-trigger" data-drill="mod:${m.key}:all" title="Ver todos en ${m.label} (${m.list.length})" style="display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;">
+                    <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-300); font-variant-numeric: tabular-nums;">${m.list.length}</span>
+                    <div style="width: 32px; height: ${totH}px; background: #334155; border-radius: 6px 6px 0 0; transition: filter 0.15s;" onmouseover="this.style.filter='brightness(1.2)'" onmouseout="this.style.filter='none'"></div>
+                  </div>
+                  <div class="stage-drill-trigger" data-drill="mod:${m.key}:con" title="Ver con virtualidad en ${m.label} (${m.con.length})" style="display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;">
+                    <span style="font-size: 0.76rem; font-weight: 800; color: #38bdf8; font-variant-numeric: tabular-nums;">${m.con.length}</span>
+                    <div style="width: 32px; height: ${conH}px; background: ${m.con.length > 0 ? "#38bdf8" : "rgba(56,189,248,0.22)"}; border-radius: 6px 6px 0 0; transition: filter 0.15s;" onmouseover="this.style.filter='brightness(1.15)'" onmouseout="this.style.filter='none'"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding-top: 0.65rem; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--text-300);">
+            ${modalidadesVirt.map(m => `<span>${m.label}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    } else if (statsStageTab === "actualizacion") {
+      leftStageHtml = `
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-100);">
+            Estado Regulatorio SUNEDU y Actividad por Nivel
+          </h3>
+          <span style="font-size: 0.8rem; color: var(--text-400);">Haz clic en cualquier bloque para listar sus programas</span>
+        </div>
+
+        <!-- Bloque 1: Declarados vs No Declarados -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;">
+          <div class="stage-drill-trigger" data-drill="act:sunedu:si" style="padding: 1.2rem 1.35rem; border-radius: 12px; background: rgba(8, 14, 29, 0.55); border: 1px solid ${statsDrillKey === "act:sunedu:si" ? "rgba(16, 185, 129, 0.55)" : "var(--border-color)"}; cursor: pointer; display: flex; flex-direction: column; gap: 0.65rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.84rem; font-weight: 600; color: var(--text-200);">Actualizados (SUNEDU)</span>
+              <span style="font-size: 0.78rem; font-weight: 800; color: #34d399;">${pctActFmt}%</span>
+            </div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: #34d399; font-variant-numeric: tabular-nums;">${actualizados.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--text-400);">planes</span></div>
+            <div style="height: 8px; border-radius: 999px; background: rgba(148,163,184,0.14); overflow: hidden;">
+              <div style="width: ${pctActualizados}%; height: 100%; background: #10b981; border-radius: 999px;"></div>
+            </div>
+          </div>
+
+          <div class="stage-drill-trigger" data-drill="act:sunedu:no" style="padding: 1.2rem 1.35rem; border-radius: 12px; background: rgba(8, 14, 29, 0.55); border: 1px solid ${statsDrillKey === "act:sunedu:no" ? "rgba(248, 113, 113, 0.55)" : "var(--border-color)"}; cursor: pointer; display: flex; flex-direction: column; gap: 0.65rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.84rem; font-weight: 600; color: var(--text-200);">No Actualizados / Pendientes</span>
+              <span style="font-size: 0.78rem; font-weight: 800; color: #f87171;">${pctNoActFmt}%</span>
+            </div>
+            <div style="font-size: 1.75rem; font-weight: 800; color: #f87171; font-variant-numeric: tabular-nums;">${noActualizados.length} <span style="font-size: 0.82rem; font-weight: 500; color: var(--text-400);">planes</span></div>
+            <div style="height: 8px; border-radius: 999px; background: rgba(148,163,184,0.14); overflow: hidden;">
+              <div style="width: ${pctNoActualizados}%; height: 100%; background: #ef4444; border-radius: 999px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque 2: Activos vs Inactivos por Nivel Académico -->
+        <div style="padding: 1.35rem 1.5rem; border-radius: 12px; background: rgba(8, 14, 29, 0.55); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1.05rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.96rem; font-weight: 700; color: var(--text-100);">Portafolio Activo vs. Inactivo por Nivel Académico</span>
+            <div style="display: flex; gap: 12px; font-size: 0.76rem; color: var(--text-300);">
+              <span style="display: inline-flex; align-items: center; gap: 5px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #10b981;"></span>Activos (${activos.length})</span>
+              <span style="display: inline-flex; align-items: center; gap: 5px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #ef4444;"></span>Inactivos (${inactivos.length})</span>
+            </div>
+          </div>
+
+          ${levelRows.map(lr => {
+            const totLv = lr.act.length + lr.inact.length;
+            const actPct = totLv > 0 ? (lr.act.length / totLv) * 100 : 0;
+            return `
+              <div style="display: flex; flex-direction: column; gap: 0.45rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(148,163,184,0.08);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                  <button type="button" class="stage-drill-trigger" data-drill="act:lvl:${lr.label}:ALL" style="background: transparent; border: none; padding: 0; color: var(--text-100); font-size: 0.9rem; font-weight: 700; cursor: pointer;">
+                    ${lr.label} <span style="font-weight: 500; color: var(--text-400); font-size: 0.8rem;">(${totLv} total)</span>
+                  </button>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" class="stage-drill-trigger" data-drill="act:lvl:${lr.label}:ACTIVO" style="padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid ${statsDrillKey === `act:lvl:${lr.label}:ACTIVO` ? "#34d399" : "rgba(16, 185, 129, 0.25)"}; font-size: 0.75rem; font-weight: 700; cursor: pointer;">
+                      ${lr.act.length} Activos
+                    </button>
+                    <button type="button" class="stage-drill-trigger" data-drill="act:lvl:${lr.label}:INACTIVO" style="padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(248, 113, 113, 0.12); color: #f87171; border: 1px solid ${statsDrillKey === `act:lvl:${lr.label}:INACTIVO` ? "#f87171" : "rgba(248, 113, 113, 0.22)"}; font-size: 0.75rem; font-weight: 700; cursor: pointer;">
+                      ${lr.inact.length} Inactivos
+                    </button>
+                  </div>
+                </div>
+                <div style="height: 9px; border-radius: 999px; background: rgba(239, 68, 68, 0.24); overflow: hidden;">
+                  <div style="width: ${actPct}%; height: 100%; background: #10b981; border-radius: 999px;"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else if (statsStageTab === "anios") {
+      const maxYrVal = Math.max(...declaredYears.map(y => declaredYearCounts[y]), 1);
+      const totalDeclaradosActivos = declaredYears.reduce((a, y) => a + declaredYearCounts[y], 0);
+
+      leftStageHtml = `
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-100);">
+            Evolución de Declaraciones SUNEDU por Año (Activos)
+          </h3>
+          <span style="font-size: 0.8rem; color: var(--text-400);">Total declarados activos: ${totalDeclaradosActivos}</span>
+        </div>
+
+        <div style="padding: 1.6rem 1.5rem 1.25rem; border-radius: 12px; background: rgba(8, 14, 29, 0.55); border: 1px solid var(--border-color);">
+          <div style="display: grid; grid-template-columns: repeat(${declaredYears.length}, 1fr); gap: 1rem; align-items: end; height: 220px; padding-top: 26px; border-bottom: 1px solid var(--border-color);">
+            ${declaredYears.map((yr, idx) => {
+              const cnt = declaredYearCounts[yr];
+              const barH = cnt > 0 ? Math.max(14, Math.round((cnt / maxYrVal) * 168)) : 4;
+              const isSel = statsDrillKey === `yr:${yr}`;
+              const col = isSel ? "#34d399" : "#38bdf8";
+              return `
+                <div class="stage-drill-trigger" data-drill="yr:${yr}" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 8px; cursor: pointer;">
+                  <span style="font-size: 0.92rem; font-weight: 800; color: ${isSel ? "#34d399" : "var(--text-100)"}; font-variant-numeric: tabular-nums;">${cnt}</span>
+                  <div style="width: 100%; max-width: 54px; height: ${barH}px; border-radius: 8px 8px 0 0; background: ${cnt > 0 ? `linear-gradient(180deg, ${col}, ${isSel ? "#059669" : "#0284c7"})` : "rgba(148,163,184,0.18)"}; box-shadow: ${isSel ? "0 0 16px rgba(52, 211, 153, 0.35)" : "none"}; transition: transform 0.15s, filter 0.15s;" onmouseover="this.style.filter='brightness(1.15)'" onmouseout="this.style.filter='none'"></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(${declaredYears.length}, 1fr); gap: 1rem; padding-top: 0.75rem; text-align: center;">
+            ${declaredYears.map(yr => {
+              const isSel = statsDrillKey === `yr:${yr}`;
+              return `<span class="stage-drill-trigger" data-drill="yr:${yr}" style="font-size: 0.84rem; font-weight: ${isSel ? "800" : "600"}; color: ${isSel ? "#34d399" : "var(--text-300)"}; cursor: pointer;">${yr}</span>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Tarjetas rápidas por año -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem;">
+          ${declaredYears.map(yr => {
+            const isSel = statsDrillKey === `yr:${yr}`;
+            return `
+              <button type="button" class="stage-drill-trigger" data-drill="yr:${yr}" style="padding: 0.85rem 1rem; border-radius: 10px; background: rgba(8, 14, 29, 0.55); border: 1px solid ${isSel ? "#34d399" : "var(--border-color)"}; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+                <span style="font-size: 0.82rem; color: var(--text-300); font-weight: 600;">Año ${yr}</span>
+                <span style="font-size: 0.92rem; color: ${isSel ? "#34d399" : "#38bdf8"}; font-weight: 800;">${declaredYearCounts[yr]}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    } else if (statsStageTab === "vigencia") {
+      const vigBands = [
+        { key: "less3", label: "< 3 años", sub: "Actualizado", col: "#34d399", bg: "rgba(16, 185, 129, 0.14)", total: totalLess3 },
+        { key: "equal3", label: "3 años", sub: "Próx. Vencer", col: "#60a5fa", bg: "rgba(96, 165, 250, 0.14)", total: totalEqual3 },
+        { key: "range4to6", label: "4 a 6 años", sub: "En riesgo", col: "#fbbf24", bg: "rgba(251, 191, 36, 0.14)", total: totalRange4to6 },
+        { key: "more6", label: "7 a + años", sub: "Obsoleto", col: "#f87171", bg: "rgba(248, 113, 113, 0.14)", total: totalMore6 }
+      ];
+
+      leftStageHtml = `
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-100);">
+              Semáforo de Vigencia Curricular (Programas Activos)
+            </h3>
+            <p style="margin: 3px 0 0; font-size: 0.78rem; color: var(--text-400);">Antigüedad desde la última resolución aprobada respecto al año 2026 (${totalActivos} programas activos).</p>
+          </div>
+        </div>
+
+        <!-- 4 Bandas Resumen Clicables -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.85rem;">
+          ${vigBands.map(b => {
+            const k = `vig:todos:${b.key}`;
+            const isSel = statsDrillKey === k;
+            return `
+              <div class="stage-drill-trigger" data-drill="${k}" style="padding: 1rem 1.1rem; border-radius: 12px; background: rgba(8, 14, 29, 0.55); border: 1px solid ${isSel ? b.col : "var(--border-color)"}; cursor: pointer; display: flex; flex-direction: column; gap: 4px;">
+                <span style="font-size: 0.76rem; font-weight: 700; color: ${b.col}; text-transform: uppercase;">${b.label}</span>
+                <span style="font-size: 1.55rem; font-weight: 800; color: var(--text-100); font-variant-numeric: tabular-nums;">${b.total}</span>
+                <span style="font-size: 0.73rem; color: var(--text-400);">${b.sub}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Matriz Espaciada por Nivel Académico -->
+        <div style="padding: 1.25rem 1.35rem; border-radius: 12px; background: rgba(8, 14, 29, 0.55); border: 1px solid var(--border-color); overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.84rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-color); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-400);">
+                <th style="padding: 0.65rem 0.5rem; text-align: left;">Nivel Académico</th>
+                <th style="padding: 0.65rem 0.4rem; text-align: center; color: #34d399;">&lt; 3 años</th>
+                <th style="padding: 0.65rem 0.4rem; text-align: center; color: #60a5fa;">3 años</th>
+                <th style="padding: 0.65rem 0.4rem; text-align: center; color: #fbbf24;">4 a 6 años</th>
+                <th style="padding: 0.65rem 0.4rem; text-align: center; color: #f87171;">7 a + años</th>
+                <th style="padding: 0.65rem 0.5rem; text-align: center; color: var(--text-200);">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${levels.map(level => {
+                const d = matrix[level];
+                const cellPill = (val, bKey, col, bg) => {
+                  const dk = `vig:${level}:${bKey}`;
+                  const sel = statsDrillKey === dk;
+                  return `<button type="button" class="stage-drill-trigger" data-drill="${dk}" style="min-width: 38px; padding: 0.25rem 0.6rem; border-radius: 999px; background: ${bg}; color: ${col}; border: 1px solid ${sel ? col : "transparent"}; font-weight: 800; font-size: 0.8rem; cursor: pointer;">${val}</button>`;
+                };
+                return `
+                  <tr style="border-bottom: 1px solid rgba(148,163,184,0.08);">
+                    <td style="padding: 0.8rem 0.5rem; font-weight: 700; color: var(--text-100);">${level}</td>
+                    <td style="padding: 0.8rem 0.4rem; text-align: center;">${cellPill(d.less3, "less3", "#34d399", "rgba(16,185,129,0.14)")}</td>
+                    <td style="padding: 0.8rem 0.4rem; text-align: center;">${cellPill(d.equal3, "equal3", "#60a5fa", "rgba(96,165,250,0.14)")}</td>
+                    <td style="padding: 0.8rem 0.4rem; text-align: center;">${cellPill(d.range4to6, "range4to6", "#fbbf24", "rgba(251,191,36,0.14)")}</td>
+                    <td style="padding: 0.8rem 0.4rem; text-align: center;">${cellPill(d.more6, "more6", "#f87171", "rgba(248,113,113,0.14)")}</td>
+                    <td style="padding: 0.8rem 0.5rem; text-align: center;">
+                      <button type="button" class="stage-drill-trigger" data-drill="vig:${level}:all" style="background: transparent; border: none; color: var(--text-100); font-weight: 800; font-size: 0.86rem; cursor: pointer;">${d.total}</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    statsContainer.innerHTML = `
+      <style>
+        .prop-a-kpi-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        }
+        .prop-a-stage-split {
+          display: grid;
+          grid-template-columns: minmax(0, 62fr) minmax(300px, 38fr);
+          gap: 1.5rem;
+          align-items: start;
+        }
+        @media (max-width: 1024px) {
+          .prop-a-stage-split {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+
+      <!-- 1. Barra Superior de Resumen Estadístico -->
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem; margin-top: 0.75rem; margin-bottom: 1.5rem;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.45rem; font-weight: 700; color: var(--text-100); letter-spacing: -0.015em;">
+            Resumen Estadístico de Planes de Estudio
+          </h3>
+          <p style="margin: 5px 0 0; font-size: 0.88rem; color: var(--text-300);">
+            Monitoreo dinámico de actualización SUNEDU, modalidades, virtualidad y vigencia curricular
           </p>
         </div>
-        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <span style="font-size: 0.85rem; color: var(--text-200); font-weight: 600;">Facultad:</span>
-          <select id="stats-faculty-select" class="input-control" style="background-color: var(--bg-dark-800); font-size: 0.8rem; width: 200px; padding: 0.4rem 0.65rem; font-weight: 600; margin-right: 5px;">
-            <option value="todos">Todas las Facultades</option>
-            ${facultades.map(f => `<option value="${f}" ${filterFacultad === f ? 'selected' : ''}>${f}</option>`).join("")}
+
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <select id="stats-faculty-select" class="input-control" style="background-color: var(--bg-dark-900); border: 1px solid var(--border-color); color: var(--text-100); font-size: 0.84rem; min-width: 235px; padding: 0.55rem 0.9rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+            <option value="todos">Facultad: Todas las Facultades</option>
+            ${facultades.map(f => `<option value="${f}" ${filterFacultad === f ? "selected" : ""}>Facultad: ${f}</option>`).join("")}
           </select>
-          <button id="btn-export-word" class="btn btn-primary" style="padding: 0.4rem 0.85rem; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; font-weight: 600;">
-            <i data-lucide="file-text" style="width: 15px; height: 15px;"></i>
+          <button id="btn-export-word" class="btn" style="background-color: #38bdf8; color: #082f49; border: none; padding: 0.58rem 1.05rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; transition: filter 0.15s;" onmouseover="this.style.filter='brightness(1.08)'" onmouseout="this.style.filter='none'">
+            <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
             <span>Exportar Reporte (Word)</span>
           </button>
         </div>
       </div>
 
-      <!-- Cuadrícula Principal de Tarjetas de Estadísticas -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem;">
-        
-        <!-- CARD 1: ACTUALIZACIÓN GLOBAL DE PLANES DE ESTUDIO -->
-        <div class="card" id="card-actualizacion-global" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="check-circle-2" style="color: var(--color-cumple);"></i>
-              <span>Actualización Global de Planes de Estudio</span>
-            </h3>
-            
-            <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
-                  <span style="color: var(--text-200); font-weight: 500;">Planes Actualizados (Declarado a SUNEDU)</span>
-                  <span style="color: var(--color-cumple); font-weight: 700;">${actualizados.length} (${Math.round(pctActualizados * 100) / 100}%)</span>
-                </div>
-                <div class="progress-percentage-bar" style="height: 8px; background-color: var(--bg-dark-800); border-radius: 4px; overflow: hidden;">
-                  <div class="progress-percentage-fill" style="width: ${pctActualizados}%; background-color: var(--color-cumple); height: 100%;"></div>
-                </div>
-              </div>
-
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.25rem;">
-                  <span style="color: var(--text-200); font-weight: 500;">Planes No Actualizados (No Declarado)</span>
-                  <span style="color: var(--color-nocumple); font-weight: 700;">${noActualizados.length} (${Math.round(pctNoActualizados * 100) / 100}%)</span>
-                </div>
-                <div class="progress-percentage-bar" style="height: 8px; background-color: var(--bg-dark-800); border-radius: 4px; overflow: hidden;">
-                  <div class="progress-percentage-fill" style="width: ${pctNoActualizados}%; background-color: var(--color-nocumple); height: 100%;"></div>
-                </div>
-              </div>
-            </div>
+      <!-- 2. Fila Superior: 4 Tarjetas Ejecutivas Espaciadas -->
+      <div class="prop-a-kpi-grid">
+        <!-- KPI 1: Portafolio Total -->
+        <div class="card" style="padding: 1.55rem 1.65rem; border-radius: 14px; background-color: var(--bg-dark-900); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 0.95rem; margin: 0;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-300);">Portafolio Total</span>
+            <i data-lucide="folder-kanban" style="width: 18px; height: 18px; color: var(--text-400);"></i>
           </div>
-          
-          <!-- Gráfico 3D -->
-          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
-            ${globalChartSvg}
+          <div style="font-size: 2.35rem; font-weight: 800; color: var(--text-100); line-height: 1.1; font-variant-numeric: tabular-nums;">
+            ${totalProgs}
           </div>
-
-          <!-- Lista Detallada de Programas -->
-          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
-              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
-            </div>
-            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-              <!-- Se llena con JS -->
-            </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="kpi-jump-btn" data-tab="actualizacion" data-drill="act:estado:ACTIVO" style="display: inline-flex; align-items: center; gap: 6px; padding: 0.24rem 0.68rem; border-radius: 999px; background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.24); font-size: 0.75rem; font-weight: 700; cursor: pointer;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399;"></span>
+              ${activos.length} Activos
+            </button>
+            <button type="button" class="kpi-jump-btn" data-tab="actualizacion" data-drill="act:estado:INACTIVO" style="display: inline-flex; align-items: center; gap: 6px; padding: 0.24rem 0.68rem; border-radius: 999px; background: rgba(248, 113, 113, 0.14); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.24); font-size: 0.75rem; font-weight: 700; cursor: pointer;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #f87171;"></span>
+              ${inactivos.length} Inactivos
+            </button>
           </div>
         </div>
 
-        <!-- CARD 2: PROGRAMAS ACTIVOS VS INACTIVOS -->
-        <div class="card" id="card-activos-inactivos" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="activity" style="color: var(--accent-light);"></i>
-              <span>Programas Activos vs Inactivos</span>
-            </h3>
-            
-            <table class="summary-table" style="background-color: var(--bg-dark-900); font-size: 0.75rem; margin: 0 0 1.25rem 0; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
-              <thead>
-                <tr style="background-color: rgba(255,255,255,0.02);">
-                  <th style="padding: 0.45rem 0.6rem; text-align: left;">Nivel / Tipo</th>
-                  <th class="text-center" style="color: var(--color-cumple); padding: 0.45rem 0.6rem;">Activos</th>
-                  <th class="text-center" style="color: var(--color-nocumple); padding: 0.45rem 0.6rem;">Inactivos</th>
-                  <th class="text-center" style="color: var(--text-100); padding: 0.45rem 0.6rem; font-weight: bold;">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom: 1px solid var(--border-color);">
-                  <td style="padding: 0.45rem 0.6rem;">Pregrado</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosPregrado.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-300);">${inactivosPregrado.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosPregrado.length + inactivosPregrado.length}</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-color);">
-                  <td style="padding: 0.45rem 0.6rem;">Maestrías</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosMaestria.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-300);">${inactivosMaestria.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosMaestria.length + inactivosMaestria.length}</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-color);">
-                  <td style="padding: 0.45rem 0.6rem;">Doctorados</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosDoctorado.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-300);">${inactivosDoctorado.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosDoctorado.length + inactivosDoctorado.length}</td>
-                </tr>
-                <tr style="border-bottom: 1px solid var(--border-color);">
-                  <td style="padding: 0.45rem 0.6rem;">Segunda Esp.</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosSE.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-300);">${inactivosSE.length}</td>
-                  <td class="text-center" style="font-weight: 700; color: var(--text-100);">${activosSE.length + inactivosSE.length}</td>
-                </tr>
-                <tr style="background-color: rgba(255, 255, 255, 0.02); font-weight: bold; border-top: 1.5px solid var(--border-color);">
-                  <td style="padding: 0.5rem 0.6rem;">Total</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--color-cumple);">${activos.length}</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--color-nocumple);">${inactivos.length}</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--text-100);">${activos.length + inactivos.length}</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- KPI 2: Declarados a SUNEDU -->
+        <div class="card kpi-jump-btn" data-tab="actualizacion" data-drill="act:sunedu:si" style="padding: 1.55rem 1.65rem; border-radius: 14px; background-color: var(--bg-dark-900); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 0.95rem; margin: 0; cursor: pointer;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-300);">Declarados a SUNEDU</span>
+            <i data-lucide="shield-check" style="width: 18px; height: 18px; color: #34d399;"></i>
           </div>
-          
-          <!-- Gráfico 3D -->
-          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
-            ${actInactChartSvg}
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div style="font-size: 2.35rem; font-weight: 800; color: var(--text-100); line-height: 1.1; font-variant-numeric: tabular-nums;">
+              ${pctActFmt}%
+            </div>
+            <svg width="48" height="48" viewBox="0 0 36 36" style="transform: rotate(-90deg); flex-shrink: 0;">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="3.5"></circle>
+              <circle cx="18" cy="18" r="15" fill="none" stroke="#34d399" stroke-width="3.5" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}" stroke-linecap="round"></circle>
+            </svg>
           </div>
-
-          <!-- Lista Detallada de Programas -->
-          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
-              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
-            </div>
-            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-              <!-- Se llena con JS -->
-            </div>
+          <div style="font-size: 0.82rem; color: var(--text-300);">
+            ${actualizados.length} actualizados de ${totalProgs} planes
           </div>
         </div>
 
-        <!-- CARD 3: PROGRAMAS POR MODALIDAD -->
-        <div class="card" id="card-modalidades" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="layers" style="color: #a78bfa;"></i>
-              <span>Distribución por Modalidad</span>
-            </h3>
-            
-            <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem; margin-bottom: 1.25rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
-                <span style="color: var(--text-300);">Presencial:</span>
-                <span class="badge-status info" style="font-weight: bold; background-color: rgba(59, 130, 246, 0.1); color: #3b82f6; border-color: rgba(59, 130, 246, 0.2);">${countPresencial} programas</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
-                <span style="color: var(--text-300);">Semipresencial:</span>
-                <span class="badge-status info" style="font-weight: bold; background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-color: rgba(139, 92, 246, 0.2);">${countSemipresencial} programas</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
-                <span style="color: var(--text-300);">A distancia / no presencial:</span>
-                <span class="badge-status info" style="font-weight: bold; background-color: rgba(6, 182, 212, 0.1); color: #06b6d4; border-color: rgba(6, 182, 212, 0.2);">${countDistancia} programas</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1.5px solid var(--border-color); padding-top: 0.5rem; font-weight: bold;">
-                <span style="color: var(--text-100);">Total Programas:</span>
-                <span class="badge-status cumple" style="font-weight: bold; background-color: rgba(16, 185, 129, 0.1); color: var(--color-cumple); border-color: rgba(16, 185, 129, 0.2);">${countPresencial + countSemipresencial + countDistancia} programas</span>
-              </div>
-            </div>
+        <!-- KPI 3: Distribución Modal -->
+        <div class="card kpi-jump-btn" data-tab="modalidad" data-drill="mod:presencial:all" style="padding: 1.55rem 1.65rem; border-radius: 14px; background-color: var(--bg-dark-900); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 0.95rem; margin: 0; cursor: pointer;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-300);">Distribución Modal</span>
+            <i data-lucide="network" style="width: 18px; height: 18px; color: #c4b5fd;"></i>
           </div>
-          
-          <!-- Gráfico 3D -->
-          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
-            ${modalityChartSvg}
+          <div style="font-size: 1.85rem; font-weight: 800; color: var(--text-100); line-height: 1.15; font-variant-numeric: tabular-nums;">
+            ${countPresencial} Presencial
           </div>
-
-          <!-- Lista Detallada de Programas -->
-          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
-              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
-            </div>
-            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-              <!-- Se llena con JS -->
-            </div>
+          <div style="font-size: 0.82rem; color: var(--text-300);">
+            ${countSemipresencial} Semipresencial · ${countDistancia} A Distancia
           </div>
         </div>
 
-        <!-- CARD 6: PROGRAMAS DECLARADOS POR AÑO (SOLO ACTIVOS) -->
-        <div class="card" id="card-declarados-ano" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="calendar-check" style="color: #fbbf24;"></i>
-              <span>Declaraciones SUNEDU por Año (Activos)</span>
-            </h3>
-            
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; font-size: 0.75rem; margin-bottom: 1.25rem; background-color: var(--bg-dark-900); padding: 0.6rem; border-radius: 6px; border: 1px solid var(--border-color);">
-              ${declaredYears.map(yr => `
-                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
-                  <span style="color: var(--text-300); font-weight: 500;">Año ${yr}</span>
-                  <span style="font-weight: 700; color: #fbbf24;">${declaredYearCounts[yr]} prog.</span>
-                </div>
-              `).join("")}
-            </div>
+        <!-- KPI 4: Programas con Virtualidad -->
+        <div class="card kpi-jump-btn" data-tab="modalidad" data-drill="mod:all:con" style="padding: 1.55rem 1.65rem; border-radius: 14px; background-color: var(--bg-dark-900); border: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 0.95rem; margin: 0; cursor: pointer;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-300);">Programas con Virtualidad</span>
+            <i data-lucide="monitor" style="width: 18px; height: 18px; color: #38bdf8;"></i>
           </div>
-          
-          <!-- Gráfico 3D -->
-          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
-            ${declaredYearChartSvg}
+          <div style="font-size: 2.35rem; font-weight: 800; color: #38bdf8; line-height: 1.1; font-variant-numeric: tabular-nums;">
+            ${totalVirtCon}
           </div>
-
-          <!-- Lista Detallada de Programas -->
-          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
-              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
-            </div>
-            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-              <!-- Se llena con JS -->
-            </div>
+          <div style="font-size: 0.82rem; color: var(--text-300); line-height: 1.35;">
+            ${virtSubParts.join(" · ")}
           </div>
         </div>
-
-        <!-- CARD 7: VIRTUALIDAD POR MODALIDAD -->
-        <div class="card" id="card-virtualidad-modalidad" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="monitor" style="color: #38bdf8;"></i>
-              <span>Virtualidad por Modalidad</span>
-            </h3>
-            <p style="font-size: 0.75rem; color: var(--text-300); margin-bottom: 1rem; line-height: 1.3;">Programas que declaran un porcentaje de virtualidad mayor a 0% en cada modalidad.</p>
-
-            <div style="overflow-x: auto; margin-bottom: 1.25rem;">
-              <table class="summary-table" style="background-color: var(--bg-dark-900); font-size: 0.78rem; margin: 0; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
-                <thead>
-                  <tr style="background-color: rgba(255,255,255,0.02);">
-                    <th style="padding: 0.5rem 0.55rem; text-align: left; font-size: 0.72rem;">Modalidad</th>
-                    <th class="text-center" style="padding: 0.5rem 0.35rem; font-size: 0.72rem;">Total</th>
-                    <th class="text-center" style="padding: 0.5rem 0.35rem; color: #38bdf8; font-size: 0.72rem;">Con Virt.</th>
-                    <th class="text-center" style="padding: 0.5rem 0.35rem; font-size: 0.72rem;">Sin Virt.</th>
-                    <th class="text-center" style="padding: 0.5rem 0.35rem; color: #38bdf8; font-size: 0.72rem;">% Virt.</th>
-                    <th class="text-center" style="padding: 0.5rem 0.35rem; font-size: 0.72rem;">Prom.</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${modalidadesVirt.map(m => `
-                    <tr class="virt-mod-row" data-mod-label="${m.label}" style="border-bottom: 1px solid var(--border-color); cursor: pointer; transition: background-color 0.15s;" onmouseover="this.style.backgroundColor='rgba(56,189,248,0.06)'" onmouseout="this.style.backgroundColor='transparent'" title="Clic para listar programas con virtualidad en ${m.label}">
-                      <td style="padding: 0.52rem 0.55rem; font-weight: 700; color: ${m.color}; white-space: nowrap;">${m.label}</td>
-                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-100);">${m.list.length}</td>
-                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: #38bdf8;">${m.con.length}</td>
-                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-300);">${m.sin.length}</td>
-                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: #38bdf8;">${m.pct}%</td>
-                      <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-200);">${m.con.length > 0 ? m.avg + '%' : '—'}</td>
-                    </tr>
-                  `).join("")}
-                  <tr style="background-color: rgba(255, 255, 255, 0.02); font-weight: bold; border-top: 1.5px solid var(--border-color);">
-                    <td style="padding: 0.52rem 0.55rem; font-weight: 800;">Total</td>
-                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: var(--text-100);">${totalVirtProgs}</td>
-                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 900; color: #38bdf8;">${totalVirtCon}</td>
-                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 800; color: var(--text-300);">${totalVirtSin}</td>
-                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 900; color: #38bdf8;">${totalVirtPct}%</td>
-                    <td class="text-center" style="padding: 0.52rem 0.35rem; font-weight: 700; color: var(--text-200);">—</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Gráfico 3D -->
-          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
-            ${presencialVirtualChartSvg}
-          </div>
-
-          <!-- Lista Detallada de Programas -->
-          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
-              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
-            </div>
-            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-              <!-- Se llena con JS -->
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <!-- FILA 2: ACTUALIZACIÓN POR TIPO DE PROGRAMA (MATRIZ + DETALLE EN GRÁFICO 3D) -->
-      <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem;">
+      <!-- 3. Fila Inferior: Escenario Único Interactivo con Píldoras + Panel Lateral Fijo -->
+      <div class="card" style="padding: 1.75rem; border-radius: 16px; background-color: var(--bg-dark-900); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1.6rem; margin: 0;">
         
-        <!-- CARD 4: MATRIZ DE ACTUALIZACIÓN DE PROGRAMAS ACTIVOS -->
-        <div class="card" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="font-size: 1.05rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
-              <i data-lucide="calendar" style="color: var(--color-proceso);"></i>
-              <span>Vigencia del Plan de Estudios por Tipo (Programas Activos)</span>
-            </h3>
-            
-            <table class="summary-table" style="background-color: var(--bg-dark-900); font-size: 0.75rem; margin: 0; width: 100%; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
-              <thead>
-                <tr style="background-color: rgba(255,255,255,0.02);">
-                  <th style="padding: 0.6rem; text-align: left;">Tipo / Nivel</th>
-                  <th class="text-center" style="padding: 0.6rem; color: var(--color-cumple); font-weight: 600;">&lt; 3 años</th>
-                  <th class="text-center" style="padding: 0.6rem; color: #60a5fa; font-weight: 600;">3 años</th>
-                  <th class="text-center" style="padding: 0.6rem; color: var(--color-proceso); font-weight: 600;">4 a 6 años</th>
-                  <th class="text-center" style="padding: 0.6rem; color: var(--color-nocumple); font-weight: 600;">7 a + años</th>
-                  <th class="text-center" style="padding: 0.6rem; font-weight: bold; background-color: rgba(255,255,255,0.01);">Total Activos</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${levels.map(level => {
-                  const data = matrix[level];
-                  return `
-                    <tr style="border-bottom: 1px solid var(--border-color);">
-                      <td style="padding: 0.6rem; font-weight: 600; color: var(--text-200);">${level}</td>
-                      <td class="text-center" style="font-weight: 700; color: var(--color-cumple);">${data.less3}</td>
-                      <td class="text-center" style="font-weight: 700; color: #60a5fa;">${data.equal3}</td>
-                      <td class="text-center" style="font-weight: 700; color: var(--color-proceso);">${data.range4to6}</td>
-                      <td class="text-center" style="font-weight: 700; color: var(--color-nocumple);">${data.more6}</td>
-                      <td class="text-center" style="font-weight: 800; color: var(--text-100); background-color: rgba(255,255,255,0.01);">${data.total}</td>
-                    </tr>
-                  `;
-                }).join("")}
-                <tr style="background-color: rgba(255, 255, 255, 0.02); font-weight: bold; border-top: 1.5px solid var(--border-color);">
-                  <td style="padding: 0.6rem; font-weight: 700;">Total</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--color-cumple);">${totalLess3}</td>
-                  <td class="text-center" style="font-weight: 800; color: #60a5fa;">${totalEqual3}</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--color-proceso);">${totalRange4to6}</td>
-                  <td class="text-center" style="font-weight: 800; color: var(--color-nocumple);">${totalMore6}</td>
-                  <td class="text-center" style="font-weight: 900; color: var(--text-100); background-color: rgba(255,255,255,0.02);">${totalActivos}</td>
-                </tr>
-              </tbody>
-            </table>
+        <!-- Selector Segmentado de Píldoras -->
+        <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 1.1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+          <div style="display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 12px; background-color: rgba(8, 14, 29, 0.7); border: 1px solid var(--border-color);">
+            ${[
+              { id: "modalidad", label: "Modalidad y Virtualidad" },
+              { id: "actualizacion", label: "Actualización y Actividad" },
+              { id: "anios", label: "Declaraciones por Año (2021–2026)" },
+              { id: "vigencia", label: "Semáforo de Vigencia" }
+            ].map(tab => {
+              const active = statsStageTab === tab.id;
+              return `
+                <button type="button" class="stage-pill-tab" data-stage-tab="${tab.id}" style="padding: 0.52rem 1.05rem; border-radius: 8px; border: none; font-size: 0.84rem; font-weight: ${active ? "700" : "600"}; background-color: ${active ? "#38bdf8" : "transparent"}; color: ${active ? "#082f49" : "var(--text-300)"}; cursor: pointer; transition: all 0.18s;">
+                  ${tab.label}
+                </button>
+              `;
+            }).join("")}
           </div>
+        </div>
+
+        <!-- Cuerpo Dividido 62% Izquierda / 38% Derecha -->
+        <div class="prop-a-stage-split">
           
-          <div style="margin-top: 1rem; padding: 0.75rem; background-color: rgba(255,255,255,0.01); border-radius: 6px; border: 1px dashed var(--border-color); font-size: 0.75rem; color: var(--text-300); line-height: 1.4;">
-            <strong style="color: var(--text-100);">Nota:</strong> La semaforización de la vigencia se calcula a partir del año de aprobación de la resolución en relación al año fiscal actual de la simulación (<strong style="color: var(--accent-light);">2026</strong>).
+          <!-- Panel Izquierdo (62%) -->
+          <div style="display: flex; flex-direction: column; gap: 1.35rem;">
+            ${leftStageHtml}
           </div>
+
+          <!-- Panel Derecho Fijo (38% — Drill-Down con Buscador en Vivo) -->
+          <div style="padding: 1.35rem 1.4rem; border-radius: 14px; background-color: rgba(8, 14, 29, 0.55); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+              <h4 style="margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--text-100); line-height: 1.35;">
+                ${activeDrill.title} (${activeDrill.items.length})
+              </h4>
+            </div>
+
+            <div style="position: relative;">
+              <input type="text" id="stage-drill-search" autocomplete="off" spellcheck="false" placeholder="Filtrar programa..." value="${statsDrillSearch.replace(/"/g, "&quot;")}" style="width: 100%; background-color: var(--bg-dark-900); color: var(--text-100); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.55rem 0.85rem 0.55rem 2.2rem; font-size: 0.83rem; outline: none;" onfocus="this.style.borderColor='#38bdf8'" onblur="this.style.borderColor='var(--border-color)'" />
+              <i data-lucide="search" style="width: 15px; height: 15px; color: var(--text-400); position: absolute; left: 11px; top: 50%; transform: translateY(-50%); pointer-events: none;"></i>
+            </div>
+
+            <div id="stage-drill-list" style="display: flex; flex-direction: column; max-height: 500px; overflow-y: auto; padding-right: 4px;">
+              ${renderDrillItemsHtml(statsDrillSearch)}
+            </div>
+          </div>
+
         </div>
-
-        <!-- CARD 5: DETALLE GRÁFICO 3D POR TIPO -->
-        <div class="card" id="card-detalle-distribucion" style="padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-              <h3 style="font-size: 1.025rem; display: flex; align-items: center; gap: 8px; margin: 0;">
-                <i data-lucide="bar-chart-4" style="color: #60a5fa; width: 18px; height: 18px;"></i>
-                <span>Detalle de Distribución de Planes</span>
-              </h3>
-              
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="font-size: 0.75rem; color: var(--text-300);">Visualizar:</span>
-                <select id="stats-level-chart-select" class="input-control" style="background-color: var(--bg-dark-800); font-size: 0.75rem; width: 140px; padding: 0.25rem 0.5rem; font-weight: 600;">
-                  ${levels.map(l => `<option value="${l}" ${selectedLevelForChart === l ? 'selected' : ''}>${l}</option>`).join("")}
-                </select>
-              </div>
-            </div>
-            
-            <p style="font-size: 0.75rem; color: var(--text-300); margin-bottom: 1rem; line-height: 1.3;">
-              Visualización interactiva en 3D de las bandas de vigencia para programas académicos activos de <strong style="color: var(--accent-light);">${selectedLevelForChart}</strong>.
-            </p>
-          </div>
-
-          <!-- Gráfico 3D -->
-          <div style="background-color: var(--bg-dark-900); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; min-height: 200px;">
-            ${levelChartSvg}
-          </div>
-
-          <!-- Lista Detallada de Programas -->
-          <div id="detail-programs-list" style="margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h4 id="detail-list-title" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-light); margin: 0;"></h4>
-              <button id="btn-close-detail-list" class="btn btn-secondary" style="padding: 0.2rem 0.5rem; font-size: 0.7rem; border-radius: 4px;">Cerrar</button>
-            </div>
-            <div id="detail-list-content" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-              <!-- Se llena con JS -->
-            </div>
-          </div>
-        </div>
-
       </div>
     `;
 
-    // Vincular Lucide icons
+    // Inicializar iconos Lucide
     if (window.lucide) window.lucide.createIcons();
 
-    // Vincular el tooltip flotante a los gráficos 3D
-    attachTooltipEvents(statsContainer);
-
-    // NUEVO: Vincular eventos de click a las barras de todas las tarjetas para listar programas
-    const bindChartClickEvents = (cardEl, getProgramsFn) => {
-      if (!cardEl) return;
-      const listContainer = cardEl.querySelector("#detail-programs-list");
-      const listTitle = cardEl.querySelector("#detail-list-title");
-      const listContent = cardEl.querySelector("#detail-list-content");
-      const closeBtn = cardEl.querySelector("#btn-close-detail-list");
-
-      if (closeBtn) {
-        closeBtn.onclick = () => {
-          listContainer.style.display = "none";
-        };
-      }
-
-      cardEl.querySelectorAll(".bar-3d-group").forEach(group => {
-        group.addEventListener("click", () => {
-          const label = group.getAttribute("data-label");
-          const filteredProgs = getProgramsFn(label);
-
-          listTitle.innerHTML = `Listado: <strong>${label}</strong> (Total: <strong>${filteredProgs.length}</strong>)`;
-          
-          if (filteredProgs.length === 0) {
-            listContent.innerHTML = `<p style="font-size: 0.75rem; color: var(--text-400); text-align: center; padding: 1rem;">No hay programas en esta categoría.</p>`;
-          } else {
-            listContent.innerHTML = filteredProgs.map(p => {
-              const age = 2026 - getProgramAge(p);
-              const ageText = isNaN(age) ? "Sin fecha de resolución" : `Antigüedad: ${age} años`;
-              const obsHtml = (p.observaciones && p.observaciones.trim().length > 0) ?
-                `<span style="display: inline-flex; align-items: center; cursor: help; background-color: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.3); padding: 0.5px 3px; border-radius: 3px;" title="${p.observaciones.replaceAll('"', '&quot;')}">` +
-                  `<i data-lucide="bookmark" style="width: 10px; height: 10px; fill: #f43f5e; color: #f43f5e;"></i>` +
-                  `<span style="font-size: 0.58rem; color: #f43f5e; font-weight: 800; margin-left: 1px; text-transform: uppercase;">Obs</span>` +
-                `</span>` : '';
-
-              const vPct = parseVirtualidadPct(p);
-              const virtBadgeHtml = (vPct !== null && vPct > 0)
-                ? `<span class="badge-status" style="font-size: 0.68rem; padding: 0.15rem 0.45rem; font-weight: 800; background-color: rgba(56, 189, 248, 0.14); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); text-transform: none;">Virt: ${vPct}%</span>`
-                : "";
-
-              return `
-                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-dark-800); padding: 0.5rem 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.75rem; gap: 8px;">
-                  <div style="display: flex; flex-direction: column; gap: 2px;">
-                    <span style="font-weight: 700; color: var(--text-100); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                      <span>${p.codigo} - ${p.nombre}</span>
-                      ${obsHtml}
-                    </span>
-                    <span style="font-size: 0.65rem; color: var(--text-400);">${p.facultad} • ${p.estado} • Resol: ${p.resolucionUltimaActualizacion || 'Sin resolución'}</span>
-                  </div>
-                  <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
-                    ${virtBadgeHtml}
-                    <span class="badge-status info" style="font-size: 0.65rem; padding: 0.15rem 0.4rem; font-weight: 700;">${ageText}</span>
-                  </div>
-                </div>
-              `;
-            }).join("");
-          }
-
-          listContainer.style.display = "block";
-          listContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      });
-    };
-
-    // Vincular Card 1: Actualización Global
-    const cardGlobal = statsContainer.querySelector("#card-actualizacion-global");
-    bindChartClickEvents(cardGlobal, (label) => {
-      if (label === "Actualizados") {
-        return statsProgs.filter(p => p.enviadoSunedu === "SI" || p.enviadoSunedu === "SÍ" || (p.enviadoSunedu && p.enviadoSunedu.length > 2 && p.enviadoSunedu !== "NO"));
-      } else {
-        return statsProgs.filter(p => !p.enviadoSunedu || p.enviadoSunedu === "NO");
-      }
+    // Eventos de cambio de píldora en el escenario central
+    statsContainer.querySelectorAll(".stage-pill-tab").forEach(btn => {
+      btn.onclick = () => {
+        const nextTab = btn.getAttribute("data-stage-tab");
+        if (nextTab && nextTab !== statsStageTab) {
+          statsStageTab = nextTab;
+          statsDrillKey = defaultKeyForTab(nextTab);
+          drawEstadisticas();
+        }
+      };
     });
 
-    // Vincular Card 2: Activos vs Inactivos
-    const cardActivos = statsContainer.querySelector("#card-activos-inactivos");
-    bindChartClickEvents(cardActivos, (label) => {
-      if (label === "Activos") {
-        return statsProgs.filter(p => p.estado === "ACTIVO");
-      } else {
-        return statsProgs.filter(p => p.estado === "INACTIVO");
-      }
+    // Eventos de salto directo desde los KPIs superiores
+    statsContainer.querySelectorAll(".kpi-jump-btn").forEach(el => {
+      el.onclick = (e) => {
+        e.stopPropagation();
+        const targetTab = el.getAttribute("data-tab");
+        const targetDrill = el.getAttribute("data-drill");
+        if (targetTab) statsStageTab = targetTab;
+        if (targetDrill) statsDrillKey = targetDrill;
+        drawEstadisticas();
+      };
     });
 
-    // Vincular Card 3: Distribución por Modalidad
-    const cardModalidad = statsContainer.querySelector("#card-modalidades");
-    bindChartClickEvents(cardModalidad, (label) => {
-      if (label === "Presencial") {
-        return statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "presencial");
-      } else if (label === "Semipresencial") {
-        return statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "semipresencial");
-      } else {
-        return statsProgs.filter(p => (p.modalidad || "").toLowerCase() === "a distancia / no presencial");
-      }
+    // Eventos de selección (Drill-Down) dentro del panel izquierdo
+    statsContainer.querySelectorAll(".stage-drill-trigger").forEach(el => {
+      el.onclick = (e) => {
+        e.stopPropagation();
+        const key = el.getAttribute("data-drill");
+        if (key && drillCatalog[key]) {
+          statsDrillKey = key;
+          drawEstadisticas();
+        }
+      };
     });
 
-    // Vincular Card 6: Declarados por Año (Planes Activos)
-    const cardDeclaradosAno = statsContainer.querySelector("#card-declarados-ano");
-    bindChartClickEvents(cardDeclaradosAno, (label) => {
-      return activos.filter(p => p.enviadoSunedu === label);
-    });
-
-    // Vincular Card 7: Virtualidad por Modalidad (barra o fila = programas con virtualidad de esa modalidad)
-    const cardVirtModalidad = statsContainer.querySelector("#card-virtualidad-modalidad");
-    bindChartClickEvents(cardVirtModalidad, (label) => {
-      const m = modalidadesVirt.find(x => x.label === label);
-      return m ? m.con : [];
-    });
-    if (cardVirtModalidad) {
-      cardVirtModalidad.querySelectorAll(".virt-mod-row").forEach(rowEl => {
-        rowEl.onclick = () => {
-          const lbl = rowEl.getAttribute("data-mod-label");
-          const barEl = cardVirtModalidad.querySelector(`.bar-3d-group[data-label="${lbl}"]`);
-          if (barEl) barEl.dispatchEvent(new Event("click"));
-        };
-      });
+    // Buscador en vivo del panel derecho (actualiza solo la lista sin perder el foco)
+    const drillSearchInput = statsContainer.querySelector("#stage-drill-search");
+    if (drillSearchInput) {
+      drillSearchInput.oninput = (e) => {
+        statsDrillSearch = e.target.value;
+        const listEl = statsContainer.querySelector("#stage-drill-list");
+        if (listEl) {
+          listEl.innerHTML = renderDrillItemsHtml(statsDrillSearch);
+        }
+      };
     }
 
-    // Vincular Card 5: Detalle por Nivel
-    const cardDetalle = statsContainer.querySelector("#card-detalle-distribucion");
-    bindChartClickEvents(cardDetalle, (label) => {
-      const activeLvlProgs = statsProgs.filter(p => p.estado === "ACTIVO" && p.tipo === selectedLevelForChart);
-      if (label === "< 3 años") {
-        return activeLvlProgs.filter(p => {
-          const age = 2026 - getProgramAge(p);
-          return !isNaN(age) && age < 3;
-        });
-      } else if (label === "3 años") {
-        return activeLvlProgs.filter(p => {
-          const age = 2026 - getProgramAge(p);
-          return !isNaN(age) && age === 3;
-        });
-      } else if (label === "4 a 6 años") {
-        return activeLvlProgs.filter(p => {
-          const age = 2026 - getProgramAge(p);
-          return !isNaN(age) && age >= 4 && age <= 6;
-        });
-      } else {
-        return activeLvlProgs.filter(p => {
-          const age = 2026 - getProgramAge(p);
-          return isNaN(age) || age >= 7;
-        });
-      }
-    });
-
-    // Evento del selector de facultad
+    // Selector de Facultad
     const statsSelect = statsContainer.querySelector("#stats-faculty-select");
     if (statsSelect) {
       statsSelect.onchange = (e) => {
         filterFacultad = e.target.value;
-        // Sincronizar con el filtro de la pestaña relación si existe
         const relSelect = container.querySelector("#filter-facultad");
         if (relSelect) relSelect.value = filterFacultad;
-        // Redibujar
-        drawEstadisticas();
         drawEstadisticas();
       };
     }
 
+    // Exportar Reporte Word
     const btnExportWord = statsContainer.querySelector("#btn-export-word");
     if (btnExportWord) {
       btnExportWord.onclick = () => {
@@ -1729,14 +1917,6 @@ export async function renderPlanPage(container, userRole = "admin") {
       URL.revokeObjectURL(url);
     };
 
-    // Evento del selector de nivel para el gráfico de vigencia detallado
-    const levelChartSelect = statsContainer.querySelector("#stats-level-chart-select");
-    if (levelChartSelect) {
-      levelChartSelect.onchange = (e) => {
-        selectedLevelForChart = e.target.value;
-        drawEstadisticas();
-      };
-    }
   };
 
   // Crear HTML Base con las dos pestañas internas

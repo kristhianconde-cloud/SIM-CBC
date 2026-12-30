@@ -1,27 +1,27 @@
 /* ==========================================================================
    SIGECA - APLICACIÓN PRINCIPAL & ENRUTADOR (SPA Controller)
    ========================================================================== */
-import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261230.VIRT_MODALIDAD_V2";
-import { db } from "./services/db.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderWelcomePage } from "./pages/welcome.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderSidebar } from "./components/sidebar.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderHeader } from "./components/header.js?v=20261230.VIRT_MODALIDAD_V2";
-import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261230.VIRT_MODALIDAD_V2";
+import { initOneDriveModalListener } from "./components/onedrive-modal.js?v=20261230.PROPUESTA_A_STITCH";
+import { db } from "./services/db.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderWelcomePage } from "./pages/welcome.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderSidebar } from "./components/sidebar.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderHeader } from "./components/header.js?v=20261230.PROPUESTA_A_STITCH";
+import { logoutFromFirebase } from "./services/firebase-auth.js?v=20261230.PROPUESTA_A_STITCH";
 
 // Páginas cargadas dinámicamente
-import { renderDashboardPage } from "./pages/dashboard.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderMallaPage } from "./pages/malla.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderPlanPage } from "./pages/plan.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261230.VIRT_MODALIDAD_V2";
+import { renderDashboardPage } from "./pages/dashboard.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderMallaPage } from "./pages/malla.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderPlanPage } from "./pages/plan.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderEvidenciasPage } from "./pages/evidencias.js?v=20261230.PROPUESTA_A_STITCH";
 
-import { renderEncuestasPage } from "./pages/encuestas.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderPromptsPage } from "./pages/prompts.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderUsuariosPage } from "./pages/usuarios.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261230.VIRT_MODALIDAD_V2";
-import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261230.VIRT_MODALIDAD_V2";
+import { renderEncuestasPage } from "./pages/encuestas.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderPromptsPage } from "./pages/prompts.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderUsuariosPage } from "./pages/usuarios.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderSolicitudesPage } from "./pages/solicitudes.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderAsesorSuneduPage } from "./pages/asesor_sunedu.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderMonitoreoPage } from "./pages/monitoreo.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderTransparenciaPage } from "./pages/transparencia.js?v=20261230.PROPUESTA_A_STITCH";
+import { renderTransparenciaCbcPage } from "./pages/transparencia_cbc.js?v=20261230.PROPUESTA_A_STITCH";
 
 class AppController {
   constructor() {
